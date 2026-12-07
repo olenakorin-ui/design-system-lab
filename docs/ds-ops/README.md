@@ -83,8 +83,8 @@ Links received 2026-12-07; not yet opened or audited.
 | Name | File key | Node | Link |
 |---|---|---|---|
 | Design System V2 (lab token source) | `ZllxQplWi5QJcNeUHeY8T3` | (none given) | https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2 |
-| Maverick, file "New-Agent-Scoring" | `vO70p5DzJiryXnzhismTFa` | `791-49489` | https://www.figma.com/design/vO70p5DzJiryXnzhismTFa/New-Agent-Scoring?node-id=791-49489 |
-| LearnCove, file "Web-Design-System" | `IWXUgZkO42Gv1kVM02TAqkAp` | `20976-123396` | https://www.figma.com/design/IWXUgZkO42Gv1kVM02TAqkAp/Web-Design-System?node-id=20976-123396 |
+| Project A (real estate team management tool) | `vO70p5DzJiryXnzhismTFa` | `791-49489` | https://www.figma.com/design/vO70p5DzJiryXnzhismTFa?node-id=791-49489 |
+| Project B (learning platform) | `IWXUgZkO42Gv1kVM02TAqkAp` | `20976-123396` | https://www.figma.com/design/IWXUgZkO42Gv1kVM02TAqkAp?node-id=20976-123396 |
 
 ## Reports
 
