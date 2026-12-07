@@ -76,7 +76,7 @@ export function AgentStepItem({
               {STATUS_LABEL[step.status]}
             </Badge>
           </div>
-          <p className="text-xs text-muted-foreground">Duration {duration}</p>
+          <p className="text-sm text-muted-foreground">Duration {duration}</p>
         </div>
         <ChevronDown className="size-4 shrink-0 text-muted-foreground" aria-hidden />
         <span className="sr-only">Toggle tool-call log for {step.label}</span>
@@ -84,7 +84,7 @@ export function AgentStepItem({
       <CollapsibleContent>
         <div className="border-t border-border px-3 py-2">
           <ScrollArea className="h-28">
-            <pre className="font-mono text-[11px] leading-relaxed text-muted-foreground whitespace-pre-wrap">
+            <pre className="font-mono text-sm leading-relaxed text-muted-foreground whitespace-pre-wrap">
               {step.toolLog.join('\n')}
             </pre>
           </ScrollArea>

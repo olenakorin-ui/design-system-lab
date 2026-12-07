@@ -1,4 +1,4 @@
-export type RunStatus = 'running' | 'needs_review' | 'completed' | 'failed'
+export type RunStatus = 'idle' | 'running' | 'needs_review' | 'completed' | 'failed'
 
 export type StepStatus = 'pending' | 'running' | 'done' | 'failed' | 'skipped'
 
@@ -90,7 +90,7 @@ export const LOW_CONFIDENCE_ANSWER =
   'Sources disagree on the preferred liability cap for logistics vendors. The MSA and primary policy support a twelve-month fee cap [1] [2], but the EMEA addendum prefers six months [2]. I recommend Legal review before approval.'
 
 export const FAILURE_ANSWER =
-  'Partial answer, 1 source unavailable. Based on the MSA alone [1], indemnity is mutual and liability is capped at twelve months of fees. Policy comparison could not be completed because “Search policy docs” timed out.'
+  'Based on the MSA alone [1], indemnity is mutual and liability is capped at twelve months of fees. Policy comparison could not be completed because “Search policy docs” timed out.'
 
 export const SAMPLE_PROMPT =
   'Compare termination notice periods in this MSA to our standard 60-day requirement.'

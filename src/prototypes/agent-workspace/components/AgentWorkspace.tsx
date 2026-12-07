@@ -95,6 +95,8 @@ function cloneSteps(
 
 function runStatusBadge(status: RunStatus) {
   switch (status) {
+    case 'idle':
+      return null
     case 'running':
       return { label: 'Running', variant: 'default' as const }
     case 'needs_review':
@@ -107,7 +109,19 @@ function runStatusBadge(status: RunStatus) {
 }
 
 function initialForScenario(scenario: ScenarioId): RunState {
-  if (scenario === 'empty' || scenario === 'loading') {
+  if (scenario === 'empty') {
+    return {
+      runStatus: 'idle',
+      steps: [],
+      answer: '',
+      streaming: false,
+      sources: [],
+      showReview: false,
+      composerDisabled: true,
+    }
+  }
+
+  if (scenario === 'loading') {
     return {
       runStatus: 'running',
       steps: [],
@@ -115,7 +129,7 @@ function initialForScenario(scenario: ScenarioId): RunState {
       streaming: false,
       sources: [],
       showReview: false,
-      composerDisabled: scenario === 'loading',
+      composerDisabled: true,
     }
   }
 
@@ -398,18 +412,30 @@ export function AgentWorkspace({
           onStop={() => undefined}
           onRetry={() => onScenarioChange('happy')}
         >
-          <div className="grid min-h-[70vh] grid-cols-1 gap-4 p-4 lg:grid-cols-[3fr_2fr]">
-            <div className="space-y-3 rounded-lg border border-border p-4">
-              <Skeleton className="h-4 w-1/3" />
-              <Skeleton className="h-20 w-full" />
-              <Skeleton className="h-32 w-full" />
-              <Skeleton className="h-16 w-full" />
-            </div>
-            <div className="space-y-3 rounded-lg border border-border p-4">
-              <Skeleton className="h-4 w-1/2" />
-              <Skeleton className="h-16 w-full" />
-              <Skeleton className="h-16 w-full" />
-              <Skeleton className="h-16 w-full" />
+          <div className="mx-auto flex h-[calc(100vh-8.5rem)] min-h-[640px] w-full min-w-[1024px] max-w-[1600px] flex-col px-4 pb-4 lg:px-6">
+            <div className="grid min-h-0 flex-1 grid-cols-1 gap-0 overflow-hidden rounded-lg border border-border lg:grid-cols-[3fr_2fr]">
+              <div className="flex min-h-0 flex-col border-b border-border lg:border-b-0 lg:border-r">
+                <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
+                  <Skeleton className="h-4 w-28" />
+                  <Skeleton className="h-5 w-20" />
+                </div>
+                <div className="space-y-4 p-4">
+                  <Skeleton className="ml-auto h-16 w-[85%]" />
+                  <Skeleton className="h-28 w-full" />
+                  <Skeleton className="h-20 w-full" />
+                </div>
+              </div>
+              <div className="flex min-h-0 flex-col">
+                <div className="space-y-1 border-b border-border px-4 py-2">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-3 w-48" />
+                </div>
+                <div className="space-y-2 p-3">
+                  <Skeleton className="h-16 w-full" />
+                  <Skeleton className="h-16 w-full" />
+                  <Skeleton className="h-16 w-full" />
+                </div>
+              </div>
             </div>
           </div>
         </WorkspaceChrome>
@@ -424,35 +450,36 @@ export function AgentWorkspace({
           scenario={scenario}
           onScenarioChange={onScenarioChange}
           onBack={onBack}
-          runStatus="completed"
-          hideRunActions
+          runStatus="idle"
           onStop={() => undefined}
           onRetry={() => undefined}
         >
-          <div className="flex min-h-[70vh] items-center justify-center p-6">
-            <EmptyState>
-              <EmptyStateIcon>
-                <FileText aria-hidden />
-              </EmptyStateIcon>
-              <EmptyStateHeader>
-                <EmptyStateTitle>No runs yet</EmptyStateTitle>
-                <EmptyStateDescription>
-                  Start a vendor contract review run. The agent will read the MSA, search
-                  policy docs, and draft a risk summary for ops review.
-                </EmptyStateDescription>
-              </EmptyStateHeader>
-              <EmptyStateActions>
-                <Button
-                  type="button"
-                  onClick={() => {
-                    onScenarioChange('happy')
-                  }}
-                >
-                  Use sample prompt
-                </Button>
-              </EmptyStateActions>
-              <p className="text-xs text-muted-foreground">Sample: {SAMPLE_PROMPT}</p>
-            </EmptyState>
+          <div className="mx-auto flex h-[calc(100vh-8.5rem)] min-h-[640px] w-full min-w-[1024px] max-w-[1600px] flex-col px-4 pb-4 lg:px-6">
+            <div className="flex min-h-0 flex-1 items-center justify-center rounded-lg border border-border p-6">
+              <EmptyState>
+                <EmptyStateIcon>
+                  <FileText aria-hidden />
+                </EmptyStateIcon>
+                <EmptyStateHeader>
+                  <EmptyStateTitle>No runs yet</EmptyStateTitle>
+                  <EmptyStateDescription>
+                    Start a vendor contract review run. The agent will read the MSA, search
+                    policy docs, and draft a risk summary for ops review.
+                  </EmptyStateDescription>
+                </EmptyStateHeader>
+                <EmptyStateActions>
+                  <Button
+                    type="button"
+                    onClick={() => {
+                      onScenarioChange('happy')
+                    }}
+                  >
+                    Use sample prompt
+                  </Button>
+                </EmptyStateActions>
+                <p className="text-xs text-muted-foreground">Sample: {SAMPLE_PROMPT}</p>
+              </EmptyState>
+            </div>
           </div>
         </WorkspaceChrome>
       </TooltipProvider>
@@ -475,7 +502,7 @@ export function AgentWorkspace({
               <div className="flex h-full min-h-0 flex-col">
                 <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
                   <p className="text-sm font-medium text-foreground">Conversation</p>
-                  <Badge variant={badge.variant}>{badge.label}</Badge>
+                  {badge ? <Badge variant={badge.variant}>{badge.label}</Badge> : null}
                 </div>
                 <ScrollArea className="min-h-0 flex-1">
                   <div className="space-y-4 p-4">
@@ -558,6 +585,7 @@ export function AgentWorkspace({
                         state.streaming ||
                         !composer.trim()
                       }
+                      className="disabled:bg-muted disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none disabled:[background-image:none]"
                       onClick={handleSend}
                     >
                       Send
@@ -650,7 +678,6 @@ function WorkspaceChrome({
   runStatus,
   onStop,
   onRetry,
-  hideRunActions = false,
 }: {
   children: React.ReactNode
   scenario: ScenarioId
@@ -659,9 +686,9 @@ function WorkspaceChrome({
   runStatus: RunStatus
   onStop: () => void
   onRetry: () => void
-  hideRunActions?: boolean
 }) {
   const badge = runStatusBadge(runStatus)
+  const actionsDisabled = runStatus === 'idle'
   return (
     <div>
       <div className="border-b border-border px-4 py-3 lg:px-6">
@@ -701,29 +728,35 @@ function WorkspaceChrome({
                 {RUN_TITLE}
               </h1>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Badge variant={badge.variant}>
-                <span aria-hidden className="size-1.5 rounded-full bg-current" />
-                {badge.label}
-              </Badge>
-              {!hideRunActions ? (
-                <>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    onClick={onStop}
-                    disabled={runStatus !== 'running'}
-                  >
-                    <Square aria-hidden />
-                    Stop
-                  </Button>
-                  <Button type="button" size="sm" variant="secondary" onClick={onRetry}>
-                    <RotateCcw aria-hidden />
-                    Retry
-                  </Button>
-                </>
-              ) : null}
+            <div className="flex min-h-8 flex-wrap items-center gap-2">
+              {badge ? (
+                <Badge variant={badge.variant}>
+                  <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                  {badge.label}
+                </Badge>
+              ) : (
+                <span className="inline-flex h-5 min-w-[5.5rem]" aria-hidden />
+              )}
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={onStop}
+                disabled={actionsDisabled || runStatus !== 'running'}
+              >
+                <Square aria-hidden />
+                Stop
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                onClick={onRetry}
+                disabled={actionsDisabled}
+              >
+                <RotateCcw aria-hidden />
+                Retry
+              </Button>
             </div>
           </div>
         </div>
