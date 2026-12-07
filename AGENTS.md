@@ -86,7 +86,7 @@ Update docs when changing token architecture, component APIs, naming, source-of-
 
 ### Design system audits
 
-Audits use the Cursor adaptation of design-system-ops. See `docs/ds-ops/README.md` and `.cursor/rules/ds-ops-audit.mdc`. Audits are read-only and write reports to `docs/audits/`.
+Audits use the Cursor adaptation of design-system-ops. See `docs/ds-ops/README.md` and `.cursor/rules/ds-ops-audit.mdc`. Audits are read-only and write reports to `docs/audits/` only. Figma is the token source of truth. Do not write to Figma without explicit approval. Do not put client or product names from past projects in public files.
 
 ## Principle
 
