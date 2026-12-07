@@ -1,0 +1,167 @@
+{
+  "$schema": "./schema.json",
+  "component": "Button",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/button.stories.tsx",
+  "descriptionPath": "docs/components/button.md",
+  "tokensUsed": [
+    "--primary",
+    "--primary-foreground",
+    "--secondary",
+    "--secondary-foreground",
+    "--foreground",
+    "--accent",
+    "--accent-foreground",
+    "--input",
+    "--ring",
+    "--custom-destructive-dark-60",
+    "--custom-destructive-dark-90",
+    "--custom-destructive-20-dark-40",
+    "--custom-background-dark-input-30",
+    "--custom-accent-dark-input-50",
+    "--custom-outline",
+    "--alpha-90",
+    "--alpha-80",
+    "--destructive-foreground"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": {
+        "kind": "enum",
+        "raw": "\"default\" | \"secondary\" | \"destructive\" | \"outline\" | \"ghost\" | \"link\""
+      },
+      "required": false,
+      "description": "Visual weight and colour.",
+      "values": [
+        "default",
+        "secondary",
+        "destructive",
+        "outline",
+        "ghost",
+        "link"
+      ],
+      "default": "default"
+    },
+    {
+      "name": "size",
+      "type": {
+        "kind": "enum",
+        "raw": "\"default\" | \"sm\" | \"lg\" | \"icon\""
+      },
+      "required": false,
+      "description": "Height and padding; icon is square.",
+      "values": [
+        "default",
+        "sm",
+        "lg",
+        "icon"
+      ],
+      "default": "default"
+    },
+    {
+      "name": "disabled",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Prevents interaction.",
+      "default": false
+    },
+    {
+      "name": "loading",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Shows spinner and sets aria-busy.",
+      "default": false
+    },
+    {
+      "name": "asChild",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Radix Slot; unsupported with loading.",
+      "default": false
+    },
+    {
+      "name": "children",
+      "type": {
+        "kind": "ReactNode",
+        "raw": "ReactNode"
+      },
+      "required": false,
+      "description": "Label and/or icons."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "default",
+      "hover",
+      "active",
+      "focus-visible",
+      "disabled",
+      "loading"
+    ],
+    "constraints": [
+      "asChild + loading is unsupported; loading forces button."
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "text",
+      "icon"
+    ],
+    "valid_parents": [
+      "DialogFooter",
+      "EmptyStateActions",
+      "DropdownMenuTrigger",
+      "forms"
+    ],
+    "prohibited_nesting": [
+      "Button inside Button"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "element": "button",
+    "role": "button",
+    "keyboard": {
+      "Enter": "Activate",
+      "Space": "Activate"
+    },
+    "focus": {
+      "receives_focus": true,
+      "focus_visible": "3px custom outline"
+    },
+    "aria_conditional": [
+      {
+        "prop": "aria-label",
+        "when": "size=icon or icon-only"
+      },
+      {
+        "prop": "aria-busy",
+        "when": "loading=true"
+      }
+    ],
+    "provenance": "source"
+  },
+  "prohibited_combinations": [
+    {
+      "combination": {
+        "asChild": true,
+        "loading": true
+      },
+      "reason": "Loading injects spinner chrome; Slot expects a single child. Code ignores asChild when loading.",
+      "severity": "error",
+      "provenance": "source"
+    }
+  ]
+}

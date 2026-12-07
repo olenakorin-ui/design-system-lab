@@ -1,0 +1,98 @@
+{
+  "$schema": "./schema.json",
+  "component": "Badge",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/badge.stories.tsx",
+  "descriptionPath": "docs/components/badge.md",
+  "tokensUsed": [
+    "--primary",
+    "--primary-foreground",
+    "--secondary",
+    "--secondary-foreground",
+    "--background",
+    "--border",
+    "--foreground",
+    "--destructive-foreground",
+    "--custom-destructive-dark-60",
+    "--custom-destructive-dark-90",
+    "--custom-blue-500-dark-blue-600",
+    "--alpha-80"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": {
+        "kind": "enum",
+        "raw": "\"default\" | \"secondary\" | \"outline\" | \"destructive\" | \"verified\""
+      },
+      "required": false,
+      "description": "Visual treatment including verified blue chip.",
+      "values": [
+        "default",
+        "secondary",
+        "outline",
+        "destructive",
+        "verified"
+      ],
+      "default": "default"
+    },
+    {
+      "name": "asChild",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Merge styles onto a single child via Radix Slot.",
+      "default": false
+    },
+    {
+      "name": "children",
+      "type": {
+        "kind": "ReactNode",
+        "raw": "ReactNode"
+      },
+      "required": false,
+      "description": "Label and optional icons."
+    },
+    {
+      "name": "className",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Optional class names."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "default",
+      "hover"
+    ],
+    "constraints": [
+      "Non-interactive span by default."
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "text",
+      "icon"
+    ],
+    "notes": [
+      "Use asChild for focusable hosts."
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "element": "span",
+    "role": "none (non-interactive)",
+    "focus": {
+      "receives_focus": false
+    },
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

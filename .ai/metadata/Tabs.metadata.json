@@ -1,0 +1,109 @@
+{
+  "$schema": "./schema.json",
+  "component": "Tabs",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/tabs.stories.tsx",
+  "descriptionPath": "docs/components/tabs.md",
+  "tokensUsed": [
+    "--muted",
+    "--muted-foreground",
+    "--foreground",
+    "--custom-background-dark-input-30",
+    "--custom-outline"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Controlled active tab."
+    },
+    {
+      "name": "defaultValue",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Uncontrolled initial tab."
+    },
+    {
+      "name": "onValueChange",
+      "type": {
+        "kind": "function",
+        "raw": "(value: string) => void"
+      },
+      "required": false,
+      "description": "Active tab change callback."
+    },
+    {
+      "name": "orientation",
+      "type": {
+        "kind": "enum",
+        "raw": "\"horizontal\" | \"vertical\""
+      },
+      "required": false,
+      "description": "Tab list orientation.",
+      "values": [
+        "horizontal",
+        "vertical"
+      ]
+    },
+    {
+      "name": "activationMode",
+      "type": {
+        "kind": "enum",
+        "raw": "\"automatic\" | \"manual\""
+      },
+      "required": false,
+      "description": "Focus vs explicit activation.",
+      "values": [
+        "automatic",
+        "manual"
+      ]
+    },
+    {
+      "name": "dir",
+      "type": {
+        "kind": "enum",
+        "raw": "\"ltr\" | \"rtl\""
+      },
+      "required": false,
+      "description": "Reading direction.",
+      "values": [
+        "ltr",
+        "rtl"
+      ]
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "inactive",
+      "active",
+      "disabled",
+      "focus-visible"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "TabsList",
+      "TabsTrigger",
+      "TabsContent"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "role": "tablist/tab/tabpanel",
+    "keyboard": {
+      "ArrowKeys": "Move",
+      "Enter": "Activate (manual mode)"
+    },
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

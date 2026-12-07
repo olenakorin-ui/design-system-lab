@@ -88,6 +88,10 @@ Update docs when changing token architecture, component APIs, naming, source-of-
 
 Audits use the Cursor adaptation of design-system-ops. See `docs/ds-ops/README.md` and `.cursor/rules/ds-ops-audit.mdc`. Audits are read-only and write reports to `docs/audits/` only. Figma is the token source of truth. Do not write to Figma without explicit approval. Do not put client or product names from past projects in public files.
 
+### AI component context
+
+Prefer `.ai/metadata/manifest.json` (and per-component `*.metadata.json`) for machine-readable props, tokens, stories, and description paths. Prefer `docs/components/<name>.md` for six-section PURPOSE/PROPS/ANTI-PATTERNS/COMPOSITION/ACCESSIBILITY/EXAMPLES prose.
+
 ## Principle
 
 Prefer reuse and correctness over code volume. The goal is a coherent product UI that uses the design system, semantic tokens, accessibility rules, and UX specifications — not demonstrating that AI can generate lots of code.

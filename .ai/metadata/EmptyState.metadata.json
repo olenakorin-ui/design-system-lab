@@ -1,0 +1,59 @@
+{
+  "$schema": "./schema.json",
+  "component": "EmptyState",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/empty-state.stories.tsx",
+  "descriptionPath": "docs/components/empty-state.md",
+  "tokensUsed": [
+    "--border",
+    "--card",
+    "--foreground",
+    "--muted-foreground"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": {
+        "kind": "ReactNode",
+        "raw": "ReactNode"
+      },
+      "required": false,
+      "description": "Compose icon, header, and actions."
+    },
+    {
+      "name": "className",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Optional class names on the container."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "default"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "EmptyStateIcon",
+      "EmptyStateHeader",
+      "EmptyStateTitle",
+      "EmptyStateDescription",
+      "EmptyStateActions",
+      "Button"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "element": "div with h2 title",
+    "notes": [
+      "Title is h2; icons should be aria-hidden when decorative"
+    ],
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

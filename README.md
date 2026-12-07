@@ -44,7 +44,7 @@ python3 scripts/migrate-tokens.py   # regenerate tokens CSS from the Figma expor
 
 ## Working with AI agents
 
-Start with [`AGENTS.md`](AGENTS.md). For design-system audits and AI-readiness checks, see [`docs/ds-ops/README.md`](docs/ds-ops/README.md).
+Start with [`AGENTS.md`](AGENTS.md). Machine-readable component metadata lives in [`.ai/metadata/manifest.json`](.ai/metadata/manifest.json); six-section prose descriptions are in [`docs/components/`](docs/components/). For audits, see [`docs/ds-ops/README.md`](docs/ds-ops/README.md).
 
 ## Credits
 

@@ -1,0 +1,43 @@
+{
+  "$schema": "./schema.json",
+  "component": "Skeleton",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/skeleton.stories.tsx",
+  "descriptionPath": "docs/components/skeleton.md",
+  "tokensUsed": [
+    "--accent"
+  ],
+  "props": [
+    {
+      "name": "className",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Size and shape via utility classes."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "loading placeholder"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "notes": [
+      "Wrap groups with aria-busy on a container."
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "element": "div",
+    "aria_required": [],
+    "notes": [
+      "aria-hidden=true on each bar"
+    ],
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

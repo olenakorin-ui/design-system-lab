@@ -1,0 +1,67 @@
+{
+  "$schema": "./schema.json",
+  "component": "Table",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/table.stories.tsx",
+  "descriptionPath": "docs/components/table.md",
+  "tokensUsed": [
+    "--border",
+    "--muted",
+    "--muted-foreground"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": {
+        "kind": "ReactNode",
+        "raw": "ReactNode"
+      },
+      "required": false,
+      "description": "Header, body, footer, rows, cells, caption."
+    },
+    {
+      "name": "className",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Classes on the table element."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "default",
+      "row hover",
+      "row selected via data-state"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "TableHeader",
+      "TableBody",
+      "TableFooter",
+      "TableRow",
+      "TableHead",
+      "TableCell",
+      "TableCaption"
+    ],
+    "common_combinations": [
+      "Checkbox",
+      "Badge",
+      "Button",
+      "DropdownMenu in cells"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "element": "table",
+    "notes": [
+      "Native table semantics; horizontal scroll wrapper for narrow viewports (D009)"
+    ],
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}
