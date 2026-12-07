@@ -1,0 +1,134 @@
+{
+  "$schema": "./schema.json",
+  "component": "DropdownMenu",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/dropdown-menu.stories.tsx",
+  "descriptionPath": "docs/components/dropdown-menu.md",
+  "tokensUsed": [
+    "--popover",
+    "--popover-foreground",
+    "--border",
+    "--accent",
+    "--accent-foreground",
+    "--destructive",
+    "--muted-foreground"
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Controlled open state."
+    },
+    {
+      "name": "defaultOpen",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Uncontrolled initial open state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": {
+        "kind": "function",
+        "raw": "(open: boolean) => void"
+      },
+      "required": false,
+      "description": "Open change callback."
+    },
+    {
+      "name": "modal",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Radix modal behaviour."
+    },
+    {
+      "name": "dir",
+      "type": {
+        "kind": "enum",
+        "raw": "\"ltr\" | \"rtl\""
+      },
+      "required": false,
+      "description": "Reading direction.",
+      "values": [
+        "ltr",
+        "rtl"
+      ]
+    },
+    {
+      "name": "inset",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Item/Label/SubTrigger extra left padding."
+    },
+    {
+      "name": "variant",
+      "type": {
+        "kind": "enum",
+        "raw": "\"default\" | \"destructive\""
+      },
+      "required": false,
+      "description": "DropdownMenuItem visual treatment.",
+      "values": [
+        "default",
+        "destructive"
+      ],
+      "default": "default"
+    },
+    {
+      "name": "sideOffset",
+      "type": {
+        "kind": "number",
+        "raw": "number"
+      },
+      "required": false,
+      "description": "DropdownMenuContent offset from trigger.",
+      "default": 4
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "open",
+      "closed",
+      "focus",
+      "disabled"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "DropdownMenuTrigger",
+      "DropdownMenuContent",
+      "DropdownMenuItem",
+      "DropdownMenuCheckboxItem",
+      "DropdownMenuRadioItem",
+      "DropdownMenuLabel",
+      "DropdownMenuSeparator",
+      "DropdownMenuShortcut",
+      "DropdownMenuSub"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "role": "menu",
+    "keyboard": {
+      "ArrowKeys": "Move",
+      "Enter": "Activate",
+      "Escape": "Close"
+    },
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

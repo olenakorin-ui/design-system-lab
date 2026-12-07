@@ -16,6 +16,19 @@ const meta = {
   component: Pagination,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  argTypes: {
+    children: {
+      description:
+        'Compose PaginationContent with PaginationItem, PaginationLink (isActive), PaginationPrevious, PaginationNext, and PaginationEllipsis.',
+    },
+    className: {
+      description: 'Optional class names merged onto the nav landmark.',
+    },
+    'aria-label': {
+      description:
+        'Accessible name for the nav. Component default is "Pagination" when omitted.',
+    },
+  },
 } satisfies Meta<typeof Pagination>
 
 export default meta

@@ -1,0 +1,105 @@
+{
+  "generated": "2026-12-07",
+  "system": "design-system-lab",
+  "component_count": 13,
+  "coverage": {
+    "props": "100%",
+    "semantic": "source-backed",
+    "accessibility": "source-backed",
+    "business_context": "0% (disabled in .ds-ops-config.yml)",
+    "prohibited_combinations": "partial"
+  },
+  "components": [
+    {
+      "name": "Alert",
+      "file": "Alert.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/alert.stories.tsx",
+      "descriptionPath": "docs/components/alert.md"
+    },
+    {
+      "name": "Badge",
+      "file": "Badge.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/badge.stories.tsx",
+      "descriptionPath": "docs/components/badge.md"
+    },
+    {
+      "name": "Button",
+      "file": "Button.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/button.stories.tsx",
+      "descriptionPath": "docs/components/button.md"
+    },
+    {
+      "name": "Checkbox",
+      "file": "Checkbox.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/checkbox.stories.tsx",
+      "descriptionPath": "docs/components/checkbox.md"
+    },
+    {
+      "name": "Dialog",
+      "file": "Dialog.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/dialog.stories.tsx",
+      "descriptionPath": "docs/components/dialog.md"
+    },
+    {
+      "name": "DropdownMenu",
+      "file": "DropdownMenu.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/dropdown-menu.stories.tsx",
+      "descriptionPath": "docs/components/dropdown-menu.md"
+    },
+    {
+      "name": "EmptyState",
+      "file": "EmptyState.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/empty-state.stories.tsx",
+      "descriptionPath": "docs/components/empty-state.md"
+    },
+    {
+      "name": "Input",
+      "file": "Input.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/input.stories.tsx",
+      "descriptionPath": "docs/components/input.md"
+    },
+    {
+      "name": "Pagination",
+      "file": "Pagination.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/pagination.stories.tsx",
+      "descriptionPath": "docs/components/pagination.md"
+    },
+    {
+      "name": "Select",
+      "file": "Select.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/select.stories.tsx",
+      "descriptionPath": "docs/components/select.md"
+    },
+    {
+      "name": "Skeleton",
+      "file": "Skeleton.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/skeleton.stories.tsx",
+      "descriptionPath": "docs/components/skeleton.md"
+    },
+    {
+      "name": "Table",
+      "file": "Table.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/table.stories.tsx",
+      "descriptionPath": "docs/components/table.md"
+    },
+    {
+      "name": "Tabs",
+      "file": "Tabs.metadata.json",
+      "status": "stable",
+      "story": "src/components/ui/tabs.stories.tsx",
+      "descriptionPath": "docs/components/tabs.md"
+    }
+  ]
+}

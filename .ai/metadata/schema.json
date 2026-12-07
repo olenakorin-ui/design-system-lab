@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Component metadata",
+  "type": "object",
+  "required": [
+    "component",
+    "props"
+  ],
+  "properties": {
+    "component": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "alpha",
+        "beta",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "story": {
+      "type": "string"
+    },
+    "descriptionPath": {
+      "type": "string"
+    },
+    "tokensUsed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "props": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "type",
+          "required"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "description": "string kind or {kind,raw} object"
+          },
+          "values": {
+            "type": "array"
+          },
+          "default": {},
+          "required": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "behaviour": {
+      "type": "object"
+    },
+    "composition": {
+      "type": "object"
+    },
+    "accessibility": {
+      "type": "object"
+    },
+    "prohibited_combinations": {
+      "type": "array"
+    }
+  }
+}

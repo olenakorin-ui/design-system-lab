@@ -11,10 +11,22 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    disabled: { control: 'boolean' },
+    disabled: {
+      control: 'boolean',
+      description: 'Prevents interaction and applies reduced opacity.',
+    },
     checked: {
       control: 'select',
       options: [false, true, 'indeterminate'],
+      description:
+        'Controlled checked state. Pass "indeterminate" for a mixed/partial selection (code extension; Figma Status axis is Active/Inactive only).',
+    },
+    defaultChecked: {
+      control: 'boolean',
+      description: 'Uncontrolled initial checked state when checked is not provided.',
+    },
+    onCheckedChange: {
+      description: 'Called when the checked state changes. Receives boolean or "indeterminate".',
     },
   },
 } satisfies Meta<typeof Checkbox>

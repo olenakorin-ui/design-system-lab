@@ -1,0 +1,97 @@
+{
+  "$schema": "./schema.json",
+  "component": "Dialog",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/dialog.stories.tsx",
+  "descriptionPath": "docs/components/dialog.md",
+  "tokensUsed": [
+    "--background",
+    "--foreground",
+    "--border",
+    "--muted-foreground",
+    "--custom-outline"
+  ],
+  "props": [
+    {
+      "name": "open",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Controlled open state on Dialog root."
+    },
+    {
+      "name": "defaultOpen",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Uncontrolled initial open state."
+    },
+    {
+      "name": "onOpenChange",
+      "type": {
+        "kind": "function",
+        "raw": "(open: boolean) => void"
+      },
+      "required": false,
+      "description": "Open change callback."
+    },
+    {
+      "name": "modal",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Radix modal behaviour."
+    },
+    {
+      "name": "showCloseButton",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "DialogContent: show top-right close control.",
+      "default": true
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "open",
+      "closed"
+    ],
+    "constraints": [
+      "Overlay uses hardcoded bg-black/80 until Figma overlay token exists."
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "DialogTrigger",
+      "DialogContent",
+      "DialogHeader",
+      "DialogFooter",
+      "DialogTitle",
+      "DialogDescription",
+      "Button"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "role": "dialog",
+    "keyboard": {
+      "Escape": "Close"
+    },
+    "focus": {
+      "trap": true,
+      "restore_on_close": true
+    },
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

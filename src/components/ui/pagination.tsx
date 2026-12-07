@@ -31,6 +31,7 @@ function PaginationItem({ className, ...props }: React.ComponentProps<'li'>) {
 }
 
 type PaginationLinkProps = React.ComponentProps<'button'> & {
+  /** Marks the current page: sets aria-current="page" and outline variant. */
   isActive?: boolean
 }
 

@@ -11,12 +11,23 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {
-    disabled: { control: 'boolean' },
-    invalid: { control: 'boolean' },
-    placeholder: { control: 'text' },
+    disabled: {
+      control: 'boolean',
+      description: 'Prevents editing and applies reduced opacity.',
+    },
+    invalid: {
+      control: 'boolean',
+      description:
+        'Maps Figma State=Error. Sets aria-invalid and destructive border / focus ring.',
+    },
+    placeholder: {
+      control: 'text',
+      description: 'Hint text shown when the field is empty.',
+    },
     type: {
       control: 'select',
       options: ['text', 'email', 'password', 'search', 'file'],
+      description: 'Native input type. Defaults to text.',
     },
   },
 } satisfies Meta<typeof Input>

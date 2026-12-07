@@ -16,6 +16,15 @@ const meta = {
   component: EmptyState,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  argTypes: {
+    children: {
+      description:
+        'Compose EmptyStateIcon, EmptyStateHeader (title + description), and EmptyStateActions as children.',
+    },
+    className: {
+      description: 'Optional class names merged onto the empty-state container.',
+    },
+  },
 } satisfies Meta<typeof EmptyState>
 
 export default meta

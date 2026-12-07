@@ -1,0 +1,84 @@
+{
+  "$schema": "./schema.json",
+  "component": "Pagination",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/pagination.stories.tsx",
+  "descriptionPath": "docs/components/pagination.md",
+  "tokensUsed": [
+    "--foreground"
+  ],
+  "props": [
+    {
+      "name": "children",
+      "type": {
+        "kind": "ReactNode",
+        "raw": "ReactNode"
+      },
+      "required": false,
+      "description": "PaginationContent and items."
+    },
+    {
+      "name": "className",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Optional class names on nav."
+    },
+    {
+      "name": "aria-label",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Accessible name for the nav landmark.",
+      "default": "Pagination"
+    },
+    {
+      "name": "isActive",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "PaginationLink: current page marker."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "default",
+      "active page"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "PaginationContent",
+      "PaginationItem",
+      "PaginationLink",
+      "PaginationPrevious",
+      "PaginationNext",
+      "PaginationEllipsis"
+    ],
+    "depends_on": [
+      "Button"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "role": "navigation",
+    "element": "nav",
+    "aria_required": [
+      "aria-label (default Pagination)"
+    ],
+    "notes": [
+      "isActive sets aria-current=page"
+    ],
+    "provenance": "source"
+  },
+  "prohibited_combinations": [],
+  "notes": "PaginationLink/Previous/Next reuse Button tokens."
+}

@@ -1,49 +1,37 @@
-# Select — Figma ↔ code parity
+Source: `src/components/ui/select.tsx` · Stories: `src/components/ui/select.stories.tsx`
 
-Figma: [Select `345:11530`](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=345-11530), Menu Item `118:1541`, Menu `118:2501`  
-Code: `src/components/ui/select.tsx`
+PURPOSE
+A single-choice dropdown field for forms. Use when the user picks one option from a list that should not occupy permanent page space.
 
-## API
+PROPS
+Select value; string; no default; Controlled selected value
+Select defaultValue; string; no default; Uncontrolled initial value
+Select onValueChange; (value: string) => void; no default; Called when selection changes
+Select disabled; boolean; false; Disables opening and selection
+Select name; string; no default; Form name for Radix hidden input
+Select required; boolean; false; Marks required for form submission
+SelectTrigger size; "default" | "sm"; "default"; Trigger height (h-9 or h-8)
+SelectTrigger children; ReactNode; no default; Typically SelectValue
+SelectValue placeholder; string; no default; Shown when no value selected
+SelectItem value; string; required; Option value
+SelectContent position; Radix position; "popper"; Positioning mode (code default popper)
 
-| Export | Role |
-|---|---|
-| `Select` | Root (`value` / `defaultValue` / `onValueChange` / `disabled` / `open`) |
-| `SelectTrigger` | Trigger button |
-| `SelectValue` | Placeholder / selected text |
-| `SelectContent` | Popover list |
-| `SelectItem` | Option |
-| `SelectGroup` / `SelectLabel` / `SelectSeparator` | Grouping |
+ANTI-PATTERNS
+Do not use Select for multi-select. This API is single value only. (anticipated)
+Do not omit a visible label outside the trigger. Stories wrap with a label. (anticipated)
+Do not leave SelectItem without a stable value string.
 
-Open/hover/focus owned by Radix + CSS.
+COMPOSITION
+Select > SelectTrigger (SelectValue) + SelectContent (SelectGroup, SelectLabel, SelectItem, SelectSeparator). Scroll buttons are included inside SelectContent. Pair with external label like Input.
 
-## Figma → code
+ACCESSIBILITY
+Radix Select: trigger is focusable; Space/Enter open; arrows move; Enter selects; Escape closes. Placeholder styles via data-placeholder. Disabled uses opacity and cursor. Check indicator icons are aria-hidden. Focus-visible and open states use custom outline on the trigger.
 
-| Figma | Code |
-|---|---|
-| Trigger Default | `h-9`, `border-input`, `bg-[var(--custom-background-dark-input-30)]`, `shadow-xs` |
-| Placeholder | `data-[placeholder]:text-muted-foreground` |
-| Filled value | `text-foreground` |
-| Focus / open | `border-ring` + 3px `--custom-outline` |
-| Disabled | `disabled:opacity-50` |
-| Menu | `bg-popover border-border rounded-md` |
-| Item Hover/Focus | `focus:bg-accent focus:text-accent-foreground` |
-| Selected | Check indicator (Figma Checkbox item variant metaphor) |
+EXAMPLES
+Intent: Fruit picker with label.
+Configuration: defaultValue or controlled value; SelectItem per option; placeholder on SelectValue
+Expected DOM output:
+  Trigger button with listbox/popup semantics via Radix
 
-## Tokens
-
-`--input`, `--ring`, `--custom-background-dark-input-30`, `--custom-outline`, `--popover`, `--border`, `--accent`, `--muted-foreground`, `--foreground`
-
-## Stories
-
-Default, WithValue, Placeholder, Disabled, OpenState, LongOptions, ManyOptions, DarkMode
-
-## Accessibility
-
-Radix Select: arrows, Enter/Space, Escape, typeahead, focus restore, selected announcement.
-
-## Known differences
-
-1. Label/description composite — stories only.
-2. Item Checkbox/Icon types — not separate variants; checkmark for selected.
-3. Open Focus empty trigger Figma tint (`custom/accent-dark-input-50`) — approximated by shared focus/open ring (not accent fill).
-4. Geist deferred.
+Intent: Compact trigger in dense UI.
+Configuration: SelectTrigger size="sm"
