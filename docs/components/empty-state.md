@@ -1,45 +1,33 @@
-# Empty State — Figma ↔ code parity (v0.2)
+Source: `src/components/ui/empty-state.tsx` · Stories: `src/components/ui/empty-state.stories.tsx`
 
-Figma: [Pro Blocks / Empty Content `11002:8898`](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=11002-8898)  
-Code: `src/components/ui/empty-state.tsx`  
-Stories: `src/components/ui/empty-state.stories.tsx`
+PURPOSE
+A centered placeholder when a list, search, or section has no content to show. Use to explain the empty condition and optionally offer a next action.
 
-## Scope
+PROPS
+EmptyState children; ReactNode; no default; Compose icon, header, and actions
+EmptyState className; string; no default; Optional class names on the dashed container
+EmptyStateIcon children; ReactNode; no default; Decorative icon wrapper (stories use aria-hidden icons)
+EmptyStateTitle children; ReactNode; no default; Heading text (renders h2)
+EmptyStateDescription children; ReactNode; no default; Supporting paragraph
+EmptyStateActions children; ReactNode; no default; Action row for Buttons
+EmptyStateHeader children; ReactNode; no default; Groups title and description
 
-Reusable **non-error** empty-content pattern. No product-specific copy in the API.
+ANTI-PATTERNS
+Do not use EmptyState as a general card layout for populated content. (anticipated)
+Do not omit a clear title that states why the area is empty. (anticipated)
+Do not place more than a small set of primary actions in EmptyStateActions. (anticipated)
 
-## API
+COMPOSITION
+Typical order: EmptyStateIcon, EmptyStateHeader (Title + Description), EmptyStateActions with Button. Place where a table, list, or search results would otherwise appear.
 
-| Export | Role |
-|---|---|
-| `EmptyState` | Dashed bordered container |
-| `EmptyStateIcon` | Optional icon chrome (decorative icons: `aria-hidden`) |
-| `EmptyStateHeader` | Title + description stack |
-| `EmptyStateTitle` | `<h2>` |
-| `EmptyStateDescription` | Supporting text |
-| `EmptyStateActions` | Optional action slot (compose existing `Button`) |
+ACCESSIBILITY
+EmptyStateTitle is an h2. Description is a paragraph. Icons in stories are aria-hidden. Actions use real Button controls for keyboard and focus. No additional ARIA role on the container beyond native landmarks from heading structure.
 
-## Figma → code
+EXAMPLES
+Intent: Empty inbox.
+Configuration: Icon Inbox, title "No items yet", description explaining when content appears
+Expected DOM output:
+  <div data-slot="empty-state">...<h2 data-slot="empty-state-title">...</h2>...</div>
 
-| Figma | Code |
-|---|---|
-| Dashed border card | `border-dashed border-border rounded-lg p-6` |
-| Icon wrapper | `EmptyStateIcon` — `bg-card border-border shadow-xs` |
-| Title | `text-xl font-semibold text-foreground` |
-| Description | `text-sm text-muted-foreground` |
-| Primary / Outline buttons | Consumer `Button` in `EmptyStateActions` |
-| Desktop row / mobile stack actions | `flex-col sm:flex-row` |
-
-## Stories
-
-Default, WithAction, SearchNoResults, WithoutIcon, LongContent, DarkMode
-
-## Accessibility
-
-Meaningful heading (`EmptyStateTitle`); description as text; decorative icons `aria-hidden`; actions are normal `Button`s (keyboard + focus inherited).
-
-## Known differences
-
-1. Figma lives under **Pro Blocks**, not a standalone “Empty State” page — code names the reusable pattern `EmptyState`.
-2. Product copy (e.g. “No databases added”) stays in stories/consumers only.
-3. Dual CTA fully optional via composition.
+Intent: Empty search with retry action.
+Configuration: Add EmptyStateActions with a Button

@@ -1,40 +1,28 @@
-# Skeleton — Figma ↔ code parity (v0.2)
+Source: `src/components/ui/skeleton.tsx` · Stories: `src/components/ui/skeleton.stories.tsx`
 
-Figma: [Skeleton `295:462`](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=295-462)  
-Code: `src/components/ui/skeleton.tsx`  
-Stories: `src/components/ui/skeleton.stories.tsx`
+PURPOSE
+A decorative pulsing placeholder bar for loading UI. Use while content is fetching so layout stays stable without implying interactive controls.
 
-## Scope
+PROPS
+className; string; no default; Size and shape via utilities (for example h-4 w-[180px] or rounded-full)
+other div props; as per HTML div; no default; Pass through except accessibility should stay on a wrapper
 
-Minimal decorative loading placeholder. **No** product-specific skeleton compounds in the DS.
+ANTI-PATTERNS
+Do not put aria-busy on each Skeleton bar. Set aria-busy and an accessible name on a wrapping container. Documented in the component JSDoc.
+Do not invent product-specific skeleton variants in the DS. Compose layouts in stories or consumers.
+Do not use Skeleton as permanent empty-state chrome. Use EmptyState when loading is finished and content is absent. (anticipated)
 
-## API
+COMPOSITION
+Single primitive. Stories compose lines, blocks, and table-row placeholders. Wrap groups in a container with aria-busy="true" and aria-label.
 
-| Prop | Notes |
-|---|---|
-| `className` | Size / radius / shape via utility classes |
-| …div props | Standard |
+ACCESSIBILITY
+Each Skeleton sets aria-hidden="true". Loading announcement belongs on the wrapper (aria-busy, aria-label / aria-live as the product requires). Non-interactive; no keyboard behaviour.
 
-Single export: `Skeleton`.
+EXAMPLES
+Intent: Single text line placeholder.
+Configuration: className="h-4 w-[180px]"
+Expected DOM output:
+  <div data-slot="skeleton" aria-hidden="true" class="animate-pulse ..."></div>
 
-## Figma → code
-
-| Figma | Code |
-|---|---|
-| `base/accent` fill | `bg-accent` |
-| `rounded-md` / `rounded-full` | Via consumer `className` |
-| Variant=Default / Card / Text compositions | **Stories** compose primitives (not DS variants) |
-| Pulse | `animate-pulse` |
-
-## Stories
-
-Line, Block, MultipleLines, TableRows, DarkMode
-
-## Accessibility
-
-`aria-hidden="true"` on each `Skeleton`. Loading regions should set `aria-busy` / accessible name on a **wrapper**, not on each bar.
-
-## Known differences
-
-1. Figma ships Avatar+text / Card / Text composites as variants; code keeps a single primitive and documents composition in Storybook.
-2. No shimmer token — pulse uses existing accent surface.
+Intent: Loading card body.
+Configuration: Wrapper with aria-busy and aria-label; multiple Skeleton children of varying widths

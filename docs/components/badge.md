@@ -1,62 +1,33 @@
-# Badge — Figma ↔ code parity
+Source: `src/components/ui/badge.tsx` · Stories: `src/components/ui/badge.stories.tsx`
 
-Figma: [Badge `26:169`](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=26-169)  
-Code: `src/components/ui/badge.tsx`  
-Stories: `src/components/ui/badge.stories.tsx`
+PURPOSE
+A compact non-interactive label for status, category, or verification chips. Use when short text (and optional icon) needs to sit inline without becoming a button. Default element is a span.
 
-## API (application state)
+PROPS
+variant; "default" | "secondary" | "outline" | "destructive" | "verified"; "default"; Visual treatment. default primary fill; secondary muted; outline bordered; destructive danger chip; verified blue status chip
+asChild; boolean; false; When true, merge badge styles onto the single child via Radix Slot
+children; ReactNode; no default; Label and optional leading or trailing icons
+className; string; no default; Optional class names merged onto the badge
 
-| Prop | Type | Notes |
-|---|---|---|
-| `variant` | `default` \| `secondary` \| `outline` \| `destructive` \| `verified` | Figma Variant axis only |
-| `children` | `ReactNode` | Label and/or icons |
-| `asChild` | `boolean` | Slot into another element |
-| `className` | `string` | Escape hatch |
+ANTI-PATTERNS
+Do not add tabIndex to Badge to make it focusable. Keep it non-interactive or compose via asChild onto a real control.
+Do not invent success, warning, or info variants. They are not in the production set.
+Do not use Badge as the only control for an action. Use Button. (anticipated)
 
-**Not props:** hover, focus (CSS only when applicable).
+COMPOSITION
+Badge may contain text and decorative icons (aria-hidden in stories). Place inline in tables, headers, or cards. verified often pairs with a BadgeCheck icon. When the host must be focusable, use asChild on a link or button.
 
-**Non-interactive by default** (`<span>`). Figma includes Hover/Focus visuals for catalog / interactive hosts; do not put `tabIndex` on Badge.
+ACCESSIBILITY
+Default render is a non-interactive span, not in the tab order. Accessible name comes from visible text children. Decorative icons should be aria-hidden. Focus styles are not applied on the span; use asChild on a focusable host if needed.
 
-**No** `success` / `warning` / `info` variants (absent in Figma).
+EXAMPLES
+Intent: Primary category chip.
+Configuration: variant="default", children="Badge"
+Expected DOM output:
+  <span data-slot="badge" class="...">Badge</span>
 
-## Figma → code mapping
+Intent: Verified status with icon.
+Configuration: variant="verified", children include BadgeCheck (aria-hidden) and "Verified"
 
-| Figma | Code |
-|---|---|
-| Variant=Default | `bg-primary text-primary-foreground` |
-| Variant=Secondary | `bg-secondary text-secondary-foreground` |
-| Variant=Outline | `bg-background border-border text-foreground` |
-| Variant=Destructive | `bg-[var(--custom-destructive-dark-60)] text-white` |
-| Variant=Verified | `bg-[var(--custom-blue-500-dark-blue-600)] text-white` |
-| State=Hover | CSS `:hover` overlays / recipe fills |
-| State=Focus | Not applied on non-interactive span; compose via `asChild` if host is focusable |
-| Left/Right icons | Compose as `children`; decorative icons `aria-hidden` |
-| text-xs / semibold / px-2 py-0.5 / gap-1 / rounded-md | Matching utilities |
-
-## Token usage
-
-`--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--background`, `--border`, `--foreground`, `--custom-destructive-dark-60|90`, `--custom-blue-500-dark-blue-600`, `--alpha-80`
-
-No invented status tokens.
-
-## Storybook coverage
-
-Variants, WithLeftIcon, WithRightIcon, LongLabel, DarkMode
-
-## Accessibility results
-
-| Check | Result |
-|---|---|
-| Non-interactive | Default `<span>` — not in tab order |
-| Decorative icons | `aria-hidden="true"` in stories |
-| Name | Visible text children |
-
-## Visual parity results
-
-Variant fills match Mode semantics + custom recipes. Light/Dark Verified/Destructive recipes switch via `.dark`.
-
-## Known differences
-
-1. **Focus ring chrome** — Figma Focus frames use a nested Ring construct; non-interactive Badge omits focus styles unless composed with `asChild` onto a focusable host.
-2. **Geist** — deferred.
-3. **Hover Default** — approximated with `alpha/80` mix (same pattern as Button secondary hover).
+Intent: Destructive status chip.
+Configuration: variant="destructive", children="Badge" (uses text-destructive-foreground)

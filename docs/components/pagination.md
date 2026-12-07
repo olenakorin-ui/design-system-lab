@@ -1,44 +1,32 @@
-# Pagination — Figma ↔ code parity (v0.2)
+Source: `src/components/ui/pagination.tsx` · Stories: `src/components/ui/pagination.stories.tsx`
 
-Figma: [Pagination `208:1701`](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=208-1701), [PaginationItem `208:1651`](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=208-1651)  
-Code: `src/components/ui/pagination.tsx`  
-Stories: `src/components/ui/pagination.stories.tsx`
+PURPOSE
+A navigation control for moving between pages of a list or table. Use when results are split across pages and the user needs previous, next, and numbered links.
 
-## Scope
+PROPS
+Pagination children; ReactNode; no default; Compose content and items
+Pagination className; string; no default; Optional class names on the nav
+Pagination aria-label; string; "Pagination" default in component; Accessible name for the nav landmark
+PaginationLink isActive; boolean; no default; Marks current page with aria-current="page" and outline Button variant
+PaginationLink / Previous / Next; Button props; no default; Pass disabled, onClick, aria-label, etc.
+PaginationEllipsis; span props; no default; Visual gap indicator (aria-hidden) with sr-only "More pages"
 
-UI foundation for paged navigation. **No** server-fetch API, page-size logic, infinite scroll, or product total-count helpers.
+ANTI-PATTERNS
+Do not mark more than one PaginationLink isActive at a time. (anticipated)
+Do not omit aria-labels on Previous and Next when the visible text may be insufficient in context. Stories set explicit aria-labels.
+Do not use Pagination for tab-like content switching. Use Tabs. (anticipated)
 
-## API
+COMPOSITION
+Pagination (nav) > PaginationContent (ul) > PaginationItem (li) wrapping PaginationPrevious, PaginationLink, PaginationEllipsis, PaginationNext. PaginationLink and previous/next are built on Button.
 
-| Export | Role |
-|---|---|
-| `Pagination` | `<nav aria-label="Pagination">` |
-| `PaginationContent` | `<ul>` |
-| `PaginationItem` | `<li>` |
-| `PaginationLink` | Page control; `isActive` → `aria-current="page"` + outline |
-| `PaginationPrevious` / `PaginationNext` | Labeled controls (disable at boundaries) |
-| `PaginationEllipsis` | Figma-supported ellipsis (decorative + sr-only) |
+ACCESSIBILITY
+Root is a nav with role="navigation" and aria-label defaulting to "Pagination". Active link sets aria-current="page". Ellipsis is aria-hidden with sr-only text. Previous/Next include visible text and chevron icons that are aria-hidden. Keyboard follows Button behaviour.
 
-## Figma → code
+EXAMPLES
+Intent: Three-page list with current page 2.
+Configuration: PaginationLink isActive on page 2; Previous/Next with aria-labels
+Expected DOM output:
+  <nav data-slot="pagination" role="navigation" aria-label="Pagination">...</nav>
 
-| Figma | Code |
-|---|---|
-| Previous / Next ghost + chevron | `PaginationPrevious` / `PaginationNext` via `Button variant="ghost"` |
-| Link default | Ghost icon button |
-| Link active | Outline + `aria-current="page"` |
-| Hover / focus | Button CSS (`accent` hover, `--custom-outline` focus) |
-| Disabled | `disabled` + opacity via Button |
-| Ellipsis | `PaginationEllipsis` (`MoreHorizontal`) |
-
-## Stories
-
-FirstPage, MiddlePage, LastPage, ManyPages, DarkMode
-
-## Accessibility
-
-Nav landmark; current page announced; Previous/Next `aria-label`s in stories; disabled boundaries prevent activation.
-
-## Known differences
-
-1. Active visual uses existing `Button` outline recipe (border + custom input fill) rather than inventing a pagination-only surface.
-2. Page list composition (which numbers to show) is consumer/story responsibility — not a DS algorithm.
+Intent: Long range with ellipsis.
+Configuration: Include PaginationEllipsis between page clusters

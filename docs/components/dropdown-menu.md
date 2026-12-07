@@ -1,48 +1,36 @@
-# Dropdown Menu — Figma ↔ code parity (v0.2)
+Source: `src/components/ui/dropdown-menu.tsx` · Stories: `src/components/ui/dropdown-menu.stories.tsx`
 
-Figma: [Dropdown Menu `89:189`](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=89-189)  
-Code: `src/components/ui/dropdown-menu.tsx`  
-Stories: `src/components/ui/dropdown-menu.stories.tsx`
+PURPOSE
+A contextual menu of actions opened from a trigger. Use for overflow actions, profile menus, and dense command lists that should not stay visible on the page.
 
-## API
+PROPS
+DropdownMenu open; boolean; no default; Controlled open state
+DropdownMenu defaultOpen; boolean; no default; Uncontrolled initial open state
+DropdownMenu onOpenChange; (open: boolean) => void; no default; Called when open changes
+DropdownMenu modal; boolean; Radix default true; Blocks outside interaction while open
+DropdownMenu dir; "ltr" | "rtl"; no default; Reading direction
+DropdownMenuItem inset; boolean; no default; Extra left padding to align with checkbox/radio rows
+DropdownMenuItem variant; "default" | "destructive"; "default"; Destructive styles irreversible actions
+DropdownMenuSubTrigger inset; boolean; no default; Extra left padding for submenu triggers
+DropdownMenuLabel inset; boolean; no default; Extra left padding for labels
+DropdownMenuContent sideOffset; number; 4; Offset from the trigger
 
-Radix Dropdown Menu composition. No product-specific action names in the API.
+ANTI-PATTERNS
+Do not use DropdownMenuItem variant="destructive" for safe or reversible actions.
+Do not put navigation that needs a persistent landmark only inside a menu. Prefer always-visible nav for primary destinations. (anticipated)
+Do not nest interactive Buttons inside menu items in ways that break Radix focus management. (anticipated)
 
-| Export | Role |
-|---|---|
-| `DropdownMenu` | Root |
-| `DropdownMenuTrigger` | Opens menu (`asChild` with Button common) |
-| `DropdownMenuContent` | Panel (popover surface) |
-| `DropdownMenuItem` | Action row; `variant="destructive"` for destructive styling |
-| `DropdownMenuSeparator` | Divider |
-| `DropdownMenuLabel` | Section label (Figma Label) |
-| `DropdownMenuGroup` | Grouping |
-| `DropdownMenuShortcut` | Right-aligned shortcut hint |
-| `DropdownMenuCheckboxItem` / `RadioItem` | Figma Checkbox/Radio item variants |
-| `DropdownMenuSub*` | Submenu (Figma SubTrigger) |
+COMPOSITION
+DropdownMenu > DropdownMenuTrigger (often Button asChild) + DropdownMenuContent. Content holds Label, Separator, Group, Item, CheckboxItem, RadioItem, Shortcut, and Sub menus. Common beside Table row actions.
 
-## Figma → code
+ACCESSIBILITY
+Radix menu semantics: trigger opens on click/keyboard; arrow keys move between items; Enter/Space activate; Escape closes. Items support data-disabled. Destructive items are visual only; confirm semantics with copy. Chevron and indicator icons are aria-hidden in code.
 
-| Figma | Code |
-|---|---|
-| DropdownMenu / Menu | `DropdownMenuContent` — `bg-popover border-border rounded-md p-1 shadow-md` |
-| Item / Default | `DropdownMenuItem` — `px-2 py-1.5 rounded-sm`, focus → accent |
-| Item / Label | `DropdownMenuLabel` — `font-semibold` |
-| Item / Separator | `DropdownMenuSeparator` — `bg-border` |
-| Item Error / destructive | `variant="destructive"` (uses Mode `destructive`, not invented status tokens) |
-| Disabled | `data-[disabled]:opacity-50` |
-| Shortcut | `DropdownMenuShortcut` muted |
+EXAMPLES
+Intent: Overflow actions from a button.
+Configuration: Trigger Button outline; Content with Label, Separator, Items, optional Shortcut
+Expected DOM output:
+  menu role content with menuitem children (Radix)
 
-## Stories
-
-Default, Open, DisabledItem, DestructiveItem, LongLabels, DarkMode
-
-## Accessibility
-
-Radix: arrow-key navigation, typeahead, Escape closes, focus restore to trigger, disabled items skipped.
-
-## Known differences
-
-1. Avatar trigger / User item patterns deferred (Avatar not in Sprint 1).
-2. Submenu included as primitives; not emphasized in primary stories.
-3. Enter/exit motion uses generic animate classes if present; visual parity prioritized on open state chrome.
+Intent: Destructive delete row action.
+Configuration: DropdownMenuItem variant="destructive", children="Delete"
