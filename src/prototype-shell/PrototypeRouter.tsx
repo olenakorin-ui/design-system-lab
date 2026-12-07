@@ -11,6 +11,11 @@ import {
   parseUamScenario,
   type UamScenarioId,
 } from '@/prototypes/user-access-management/mocks/scenarios'
+import { AgentWorkspacePage } from '@/prototypes/agent-workspace/pages/AgentWorkspacePage'
+import {
+  parseScenario as parseAgentScenario,
+  type ScenarioId as AgentScenarioId,
+} from '@/prototypes/agent-workspace/mocks/data'
 
 import { PrototypeIndex, usePersistedTheme } from './PrototypeIndex'
 
@@ -55,6 +60,15 @@ function buildUamPath(scenario: UamScenarioId) {
     : '/prototypes/user-access-management'
 }
 
+function buildAgentWorkspacePath(scenario: AgentScenarioId) {
+  const params = new URLSearchParams()
+  if (scenario !== 'happy') {
+    params.set('scenario', scenario)
+  }
+  const qs = params.toString()
+  return qs ? `/prototypes/agent-workspace?${qs}` : '/prototypes/agent-workspace'
+}
+
 export function PrototypeRouter() {
   const [location, setLocation] = useState<LocationState>(readLocation)
   const [theme, setTheme] = usePersistedTheme('light')
@@ -73,10 +87,12 @@ export function PrototypeRouter() {
   const params = new URLSearchParams(location.search)
   const accessScenario = parseAccessRequestScenario(params.get('scenario'))
   const uamScenario = parseUamScenario(params.get('scenario'))
+  const agentScenario = parseAgentScenario(params.get('scenario'))
 
   const isHome = location.pathname === '/' || location.pathname === ''
   const isAccessRequest = location.pathname === '/prototypes/access-request'
   const isUam = location.pathname === '/prototypes/user-access-management'
+  const isAgentWorkspace = location.pathname === '/prototypes/agent-workspace'
 
   if (isHome) {
     return (
@@ -125,6 +141,12 @@ export function PrototypeRouter() {
           onScenarioChange={(next) => go(buildUamPath(next))}
           onBack={() => go('/')}
           onRetryError={() => go(buildUamPath('default'), { replace: true })}
+        />
+      ) : isAgentWorkspace ? (
+        <AgentWorkspacePage
+          scenario={agentScenario}
+          onScenarioChange={(next) => go(buildAgentWorkspacePath(next))}
+          onBack={() => go('/')}
         />
       ) : (
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-8">

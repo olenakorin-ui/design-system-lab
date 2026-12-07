@@ -26,6 +26,15 @@ export const prototypes: PrototypeMeta[] = [
     route: '/prototypes/user-access-management',
     designSystemVersion: 'v0.2.0',
   },
+  {
+    id: 'agent-workspace-run-view',
+    name: 'Agent Workspace — Run View',
+    description:
+      'Concept prototype: AI agent run view for B2B ops vendor contract reviews (streaming, citations, steps).',
+    status: 'draft',
+    route: '/prototypes/agent-workspace',
+    designSystemVersion: 'v0.2.0',
+  },
 ]
 
 export function getPrototypeById(id: string): PrototypeMeta | undefined {
