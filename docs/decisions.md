@@ -294,3 +294,27 @@ A/B plugin exports proved source semantic and repository canonical determinism (
 ### Revisit when
 Opening Schema v1.1 (new entity types, preview layer, or stricter mapping-collision policy).
 
+---
+
+## D011 — Cursor adaptation of design-system-ops
+
+### Context
+design-system-ops is documented for Claude Code and Cowork. This lab works in Cursor.
+
+### Options considered
+- A — Install in Claude Code or Cowork
+- B — Vendor the relevant skills into this repo
+- C — Keep a pinned reference clone outside the repo plus a thin adapter rule
+
+### Decision
+**C.** Pinned to `f1678981b69bb0a55d1003f494fff37e95ff6e74` (2.0.0).
+
+### Reason
+Nothing to keep in sync inside a public repo, no copied files, and the skills' relative paths keep working because the clone's layout is intact.
+
+### Impact
+`.cursor/rules/ds-ops-audit.mdc`, `docs/ds-ops/README.md`, `.ds-ops-config.yml`, audit reports in `docs/audits/`.
+
+### Revisit when
+The pack changes materially, Cursor gains native support, or the clone cannot be read from Cursor.
+

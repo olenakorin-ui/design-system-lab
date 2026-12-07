@@ -84,6 +84,10 @@ Use small, understandable commits. Do not mix unrelated refactors into feature c
 
 Update docs when changing token architecture, component APIs, naming, source-of-truth rules, or Figma/code mappings. Architectural decisions belong in `docs/decisions.md`. Do not rely only on chat history.
 
+### Design system audits
+
+Audits use the Cursor adaptation of design-system-ops. See `docs/ds-ops/README.md` and `.cursor/rules/ds-ops-audit.mdc`. Audits are read-only and write reports to `docs/audits/`.
+
 ## Principle
 
 Prefer reuse and correctness over code volume. The goal is a coherent product UI that uses the design system, semantic tokens, accessibility rules, and UX specifications — not demonstrating that AI can generate lots of code.
