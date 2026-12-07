@@ -17,6 +17,24 @@ const meta = {
   component: Dialog,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  argTypes: {
+    open: {
+      control: 'boolean',
+      description: 'Controlled open state of the dialog root (Radix Dialog.Root).',
+    },
+    defaultOpen: {
+      control: 'boolean',
+      description: 'Uncontrolled initial open state when open is not provided.',
+    },
+    onOpenChange: {
+      description: 'Called when the open state changes.',
+    },
+    modal: {
+      control: 'boolean',
+      description:
+        'When true (Radix default), interaction outside is blocked while open.',
+    },
+  },
 } satisfies Meta<typeof Dialog>
 
 export default meta

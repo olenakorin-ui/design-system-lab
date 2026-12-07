@@ -22,6 +22,7 @@ function SelectTrigger({
   size = 'default',
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.Trigger> & {
+  /** Trigger height. default is h-9; sm is h-8. */
   size?: 'default' | 'sm'
 }) {
   return (

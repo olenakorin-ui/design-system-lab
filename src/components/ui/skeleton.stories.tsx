@@ -7,6 +7,12 @@ const meta = {
   component: Skeleton,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],
+  argTypes: {
+    className: {
+      description:
+        'Size and shape via utility classes (e.g. h-4 w-[180px]). The bar itself is aria-hidden; put aria-busy on a wrapping container.',
+    },
+  },
 } satisfies Meta<typeof Skeleton>
 
 export default meta

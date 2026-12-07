@@ -39,6 +39,7 @@ const badgeVariants = cva(
 
 type BadgeProps = React.ComponentProps<'span'> &
   VariantProps<typeof badgeVariants> & {
+    /** When true, merge props onto the single child via Radix Slot instead of rendering a span. */
     asChild?: boolean
   }
 

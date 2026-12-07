@@ -7,6 +7,35 @@ const meta = {
   component: Tabs,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  argTypes: {
+    value: {
+      control: 'text',
+      description: 'Controlled active tab value (Radix Tabs.Root).',
+    },
+    defaultValue: {
+      control: 'text',
+      description: 'Uncontrolled initial active tab when value is not provided.',
+    },
+    onValueChange: {
+      description: 'Called with the new tab value when the selection changes.',
+    },
+    orientation: {
+      control: 'select',
+      options: ['horizontal', 'vertical'],
+      description: 'Tab list orientation. Affects arrow-key navigation (Radix).',
+    },
+    activationMode: {
+      control: 'select',
+      options: ['automatic', 'manual'],
+      description:
+        'automatic activates on focus; manual requires Enter/Space (Radix).',
+    },
+    dir: {
+      control: 'select',
+      options: ['ltr', 'rtl'],
+      description: 'Reading direction for the tab list.',
+    },
+  },
 } satisfies Meta<typeof Tabs>
 
 export default meta

@@ -43,6 +43,7 @@ function DialogContent({
   showCloseButton = true,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  /** When true (default), render the top-right close control with accessible "Close" label. */
   showCloseButton?: boolean
 }) {
   return (

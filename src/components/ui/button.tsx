@@ -74,6 +74,7 @@ type ButtonProps = React.ComponentProps<'button'> &
      * Render as Radix Slot. **Unsupported with `loading`** — use a real `<button>` when loading.
      */
     asChild?: boolean
+    /** Shows a spinner, sets aria-busy, and disables further interaction. */
     loading?: boolean
   }
 
