@@ -9,7 +9,7 @@
  */
 
 /** Production origin used for canonical + Open Graph. */
-export const SITE_ORIGIN = 'https://design-system-lab-weld.vercel.app'
+export const SITE_ORIGIN = 'https://design-system-lab-one.vercel.app'
 
 export const SITE_TITLE = 'Olena Korin — Prototype Lab'
 

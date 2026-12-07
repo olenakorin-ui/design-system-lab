@@ -2,7 +2,7 @@
 
 **Status:** Validated / Production  
 **Branch:** `prototype/showcase-home-v1` (merged)  
-**Production:** https://design-system-lab-weld.vercel.app/ (**Ready**)  
+**Production:** https://design-system-lab-one.vercel.app/ (**Ready**)  
 **Main commit:** `1d2df20` (merge) · content `e9ddc4c`  
 **Route:** `/`
 

@@ -2,7 +2,7 @@
 
 **Design System baseline:** `main` after DS v0.2 Sprint 1 (`ds/v0.2-data-foundation` merged)  
 **Branch:** `prototype/user-access-management-v0.2` → **merged to `main`**  
-**Production:** https://design-system-lab-weld.vercel.app (**Ready**)  
+**Production:** https://design-system-lab-one.vercel.app (**Ready**)  
 **Preview (historical):** https://design-system-lab-git-prototype-user-access-manag-3e801d-okorin.vercel.app  
 **Route:** `/prototypes/user-access-management`  
 **Hub status:** **validated** · Design System **v0.2**  
@@ -48,7 +48,7 @@
 
 | Check | Result |
 |---|---|
-| Vercel Production | **Ready** (`design-system-lab-weld.vercel.app`) |
+| Vercel Production | **Ready** (`design-system-lab-one.vercel.app`) |
 | Hub + UAM deep routes | **200** (default, search, filtered, selected, multi, viewer, long, empty) |
 | Assets (JS/CSS) | **200** |
 | Direct deep-link refresh | Pass (SPA `vercel.json` rewrites) |

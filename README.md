@@ -4,7 +4,7 @@ An AI-ready design system and prototype lab by Olena Korin. It is built Figma-fi
 
 ## Live
 
-- App: https://design-system-lab-weld.vercel.app
+- App: https://design-system-lab-one.vercel.app
 - TODO: case study link
 - TODO: LinkedIn link
 
