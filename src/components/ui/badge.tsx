@@ -23,9 +23,10 @@ const badgeVariants = cva(
         secondary: 'border-transparent bg-secondary text-secondary-foreground',
         outline: 'border-border bg-background text-foreground',
         destructive: [
-          'border-transparent bg-[var(--custom-destructive-dark-60)] text-white',
+          'border-transparent bg-[var(--custom-destructive-dark-60)] text-destructive-foreground',
           'hover:bg-[var(--custom-destructive-dark-90)]',
         ].join(' '),
+        // TODO(figma): needs verified (blue) foreground token
         verified:
           'border-transparent bg-[var(--custom-blue-500-dark-blue-600)] text-white',
       },
