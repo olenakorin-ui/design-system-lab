@@ -14,6 +14,16 @@ const meta = {
     variant: {
       control: 'select',
       options: ['default', 'secondary', 'outline', 'destructive', 'verified'],
+      description:
+        'Visual treatment. default uses primary; secondary muted; outline bordered; destructive danger; verified blue status chip.',
+    },
+    asChild: {
+      control: 'boolean',
+      description:
+        'When true, merge badge styles onto the single child via Radix Slot instead of rendering a span.',
+    },
+    children: {
+      description: 'Badge label and optional leading/trailing icons.',
     },
   },
 } satisfies Meta<typeof Badge>

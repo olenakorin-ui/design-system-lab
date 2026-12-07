@@ -28,6 +28,15 @@ const meta = {
   component: Table,
   parameters: { layout: 'padded' },
   tags: ['autodocs'],
+  argTypes: {
+    children: {
+      description:
+        'Compose TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, and optional TableCaption.',
+    },
+    className: {
+      description: 'Optional class names merged onto the table element.',
+    },
+  },
 } satisfies Meta<typeof Table>
 
 export default meta

@@ -9,7 +9,16 @@ const meta = {
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
   argTypes: {
-    variant: { control: 'select', options: ['default', 'destructive'] },
+    variant: {
+      control: 'select',
+      options: ['default', 'destructive'],
+      description:
+        'Visual treatment. default is neutral card styling; destructive uses destructive colours for error messaging.',
+    },
+    children: {
+      description:
+        'Compose with optional icon, AlertTitle, and AlertDescription as children.',
+    },
   },
 } satisfies Meta<typeof Alert>
 

@@ -1,0 +1,107 @@
+{
+  "$schema": "./schema.json",
+  "component": "Input",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/input.stories.tsx",
+  "descriptionPath": "docs/components/input.md",
+  "tokensUsed": [
+    "--input",
+    "--foreground",
+    "--muted-foreground",
+    "--ring",
+    "--destructive",
+    "--custom-background-dark-input-30",
+    "--custom-outline",
+    "--custom-destructive-20-dark-40"
+  ],
+  "props": [
+    {
+      "name": "type",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Native input type.",
+      "default": "text"
+    },
+    {
+      "name": "invalid",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Sets aria-invalid and destructive chrome.",
+      "default": false
+    },
+    {
+      "name": "disabled",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Prevents editing.",
+      "default": false
+    },
+    {
+      "name": "placeholder",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Empty-field hint."
+    },
+    {
+      "name": "value",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Controlled value."
+    },
+    {
+      "name": "defaultValue",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Uncontrolled initial value."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "default",
+      "focus-visible",
+      "disabled",
+      "invalid"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "notes": [
+      "Label and description are external."
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "element": "input",
+    "focus": {
+      "receives_focus": true,
+      "focus_visible": "3px custom outline"
+    },
+    "aria_conditional": [
+      {
+        "prop": "aria-invalid",
+        "when": "invalid=true"
+      }
+    ],
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

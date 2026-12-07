@@ -27,6 +27,9 @@ storybook-static
 # Local tooling (Node binary bootstrap)
 .tools/
 
+# Local Python environment
+.venv/
+
 # TypeScript
 *.tsbuildinfo
 debug-storybook.log

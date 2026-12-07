@@ -1,31 +1,36 @@
-# Tabs — Figma ↔ code parity
+Source: `src/components/ui/tabs.tsx` · Stories: `src/components/ui/tabs.stories.tsx`
 
-Figma: [Tabs / Trigger `183:532`](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=183-532)  
-Code: `src/components/ui/tabs.tsx`
+PURPOSE
+A tabbed interface for switching between peer panels in the same view. Use when content alternatives share context and should not navigate to a new route.
 
-## API
+PROPS
+Tabs value; string; no default; Controlled active tab value
+Tabs defaultValue; string; no default; Uncontrolled initial active tab
+Tabs onValueChange; (value: string) => void; no default; Called when the active tab changes
+Tabs orientation; "horizontal" | "vertical"; Radix default horizontal; Affects arrow-key navigation
+Tabs activationMode; "automatic" | "manual"; Radix default automatic; automatic activates on focus; manual needs Enter/Space
+Tabs dir; "ltr" | "rtl"; no default; Reading direction
+TabsTrigger value; string; required; Matches the TabsContent value to show
+TabsTrigger disabled; boolean; false; Prevents selecting that tab
+TabsContent value; string; required; Panel shown when its value is active
+className; string; no default; Optional on Tabs, TabsList, TabsTrigger, TabsContent
 
-`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent` — Radix controlled via `value` / `defaultValue` / `onValueChange`.
+ANTI-PATTERNS
+Do not use Tabs for multi-page primary navigation that needs its own URLs unless the product syncs value to the router. (anticipated)
+Do not leave Tabs without a defaultValue or value. Panels will not show correctly.
+Do not invent icon or badge props on TabsTrigger. Compose children if needed; dedicated props are not in the API.
 
-## Figma → code
+COMPOSITION
+Tabs > TabsList of TabsTrigger + sibling TabsContent panels. Each trigger value must match a content value. Place in settings-style layouts or sectioned detail views.
 
-| Figma | Code |
-|---|---|
-| Active=On | `data-[state=active]:bg-[var(--custom-background-dark-input-30)] shadow-sm` |
-| Active=Off | transparent on muted list |
-| Focus | `focus-visible:shadow-[0_0_0_3px_var(--custom-outline)]` |
-| Disabled | `disabled:opacity-50` |
+ACCESSIBILITY
+Radix provides tablist, tab, and tabpanel roles, aria-selected, and roving tabindex. Arrow keys move between triggers; activation follows activationMode. Focus-visible uses custom outline. disabled tabs use opacity and pointer-events none.
 
-## Stories
+EXAMPLES
+Intent: Account settings with two panels.
+Configuration: defaultValue="account"; triggers and contents for account and password
+Expected DOM output:
+  Root with tablist and tabpanels (Radix)
 
-Default, ManyTabs, LongLabels, DisabledTab, FocusVisible, DarkMode
-
-## Accessibility
-
-Radix tablist/tab/tabpanel, arrow keys, `aria-selected`, roving tabindex.
-
-## Known differences
-
-1. List chrome uses `bg-muted` track (common shadcn) — Figma page sample is bare triggers; Active fill matches Figma.
-2. Icon/Badge trigger props deferred.
-3. Geist deferred.
+Intent: Disabled upcoming section.
+Configuration: TabsTrigger disabled on the unavailable value

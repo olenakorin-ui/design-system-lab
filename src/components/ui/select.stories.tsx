@@ -16,6 +16,31 @@ const meta = {
   component: Select,
   parameters: { layout: 'centered' },
   tags: ['autodocs'],
+  argTypes: {
+    value: {
+      control: 'text',
+      description: 'Controlled selected value (Radix Select.Root).',
+    },
+    defaultValue: {
+      control: 'text',
+      description: 'Uncontrolled initial value when value is not provided.',
+    },
+    onValueChange: {
+      description: 'Called with the new value when the selection changes.',
+    },
+    disabled: {
+      control: 'boolean',
+      description: 'Disables the select root and prevents opening.',
+    },
+    name: {
+      control: 'text',
+      description: 'Native form name for the hidden input Radix manages.',
+    },
+    required: {
+      control: 'boolean',
+      description: 'Marks the field as required in form submission.',
+    },
+  },
 } satisfies Meta<typeof Select>
 
 export default meta

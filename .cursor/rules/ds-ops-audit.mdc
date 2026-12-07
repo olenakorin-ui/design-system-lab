@@ -1,0 +1,39 @@
+---
+description: Run design-system-ops style audits (token-audit, naming-audit, component-audit, docs-coverage, theme-audit, system-health, and later figma-variable-audit) on this repo. Use when asked for an audit, health check or AI-readiness review.
+alwaysApply: false
+---
+
+# Design system audits (Cursor adaptation of design-system-ops)
+
+Source: design-system-ops by Murphy Trueman, MIT License. https://github.com/murphytrueman/design-system-ops
+Pinned commit: f1678981b69bb0a55d1003f494fff37e95ff6e74 (release 2.0.0).
+Reference clone (not part of this repo): ../ds-ops-ref/design-system-ops. Call it DSOPS.
+Attribution and license: docs/ds-ops/README.md
+
+If DSOPS is missing, stop and print the clone commands from docs/ds-ops/README.md. Never copy the pack's files into this repo.
+
+## How to run an audit
+1. Read DSOPS/knowledge-notes/output-discipline.md once.
+2. For each audit, read DSOPS/skills/<skill>/SKILL.md in full, then every file in its "references:" list (paths are relative to that SKILL.md). Load them when the step starts, not all up front.
+3. Follow the skill's steps with the adaptations below.
+4. For several audits in one run, follow "Chained-run rules" in DSOPS/knowledge-notes/agent-orchestration-guide.md: one inventory, short hand-off cards, one report.
+
+## Adaptations (the pack was written for Claude Code)
+- Ignore "allowed-tools", ${CLAUDE_PLUGIN_ROOT}, slash commands and plugin install steps.
+- Do not stop to ask questions mid-audit. Use the skill's documented default and list the choice under Scope > Assumptions. Ask only if no source can be found at all.
+- Audits are read-only. Never edit src/, tokens/, package files, docs/ (except docs/audits/) or Figma. The only file an audit writes is its report in docs/audits/.
+- Use rg, grep, find, ls, cat, wc and git log. Do not run install, build or Storybook.
+- Every "none found" needs a positive control (see output-discipline). Every finding has file:line evidence.
+- No numeric scores or grades. Use the severity and status labels from output-discipline. Unsourced items are marked "proposed". Unknown values are written "[needs data: ...]".
+- Skip the skill's recurring save-and-compare unless the prompt asks for it.
+- Skip Figma integrations unless the prompt says the Figma MCP is connected. Never write to Figma without showing the exact change and getting an explicit yes.
+
+## This repo's conventions
+- The system is src/components/ui. Consumers are src/prototypes and the stories.
+- Token architecture is TailwindCSS (primitive), Theme, Mode (semantic), plus custom recipes. Map it to the skill's tiers and state the mapping under Assumptions. A missing component tier is not a finding.
+- Read docs/decisions.md, docs/design-system-v0.2-backlog.md and docs/figma-parity.md before auditing. Anything covered by a decision or listed debt is "Known and deliberate": report it in its own section with the decision ID, not as a defect.
+- Do not propose invented tokens. Token changes start in Figma (see AGENTS.md). Status tokens (success, warning, info, highlight, step-status) are a Figma decision for Olena.
+- Lab config: .ds-ops-config.yml
+
+## Reports
+Write to docs/audits/<name>-YYYY-MM-DD.md. Open with one headline sentence. End with a Scope block, the closing note the skill specifies, and this footer: "Generated in Cursor with design-system-ops@f1678981 (MIT)."

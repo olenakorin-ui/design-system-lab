@@ -1,0 +1,133 @@
+{
+  "$schema": "./schema.json",
+  "component": "Select",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/select.stories.tsx",
+  "descriptionPath": "docs/components/select.md",
+  "tokensUsed": [
+    "--input",
+    "--border",
+    "--popover",
+    "--popover-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--muted-foreground",
+    "--custom-background-dark-input-30",
+    "--custom-outline",
+    "--ring"
+  ],
+  "props": [
+    {
+      "name": "value",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Controlled selected value."
+    },
+    {
+      "name": "defaultValue",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Uncontrolled initial value."
+    },
+    {
+      "name": "onValueChange",
+      "type": {
+        "kind": "function",
+        "raw": "(value: string) => void"
+      },
+      "required": false,
+      "description": "Selection change callback."
+    },
+    {
+      "name": "disabled",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Disables the select.",
+      "default": false
+    },
+    {
+      "name": "name",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Form field name."
+    },
+    {
+      "name": "required",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Required for form submission.",
+      "default": false
+    },
+    {
+      "name": "size",
+      "type": {
+        "kind": "enum",
+        "raw": "\"default\" | \"sm\""
+      },
+      "required": false,
+      "description": "SelectTrigger height.",
+      "values": [
+        "default",
+        "sm"
+      ],
+      "default": "default"
+    },
+    {
+      "name": "position",
+      "type": {
+        "kind": "string",
+        "raw": "Radix position"
+      },
+      "required": false,
+      "description": "SelectContent positioning mode.",
+      "default": "popper"
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "closed",
+      "open",
+      "focus-visible",
+      "disabled"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "SelectTrigger",
+      "SelectValue",
+      "SelectContent",
+      "SelectItem",
+      "SelectGroup",
+      "SelectLabel",
+      "SelectSeparator"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "role": "combobox/listbox (Radix)",
+    "keyboard": {
+      "Enter": "Open/Select",
+      "ArrowKeys": "Move",
+      "Escape": "Close"
+    },
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

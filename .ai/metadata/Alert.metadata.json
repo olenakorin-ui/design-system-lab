@@ -1,0 +1,82 @@
+{
+  "$schema": "./schema.json",
+  "component": "Alert",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/alert.stories.tsx",
+  "descriptionPath": "docs/components/alert.md",
+  "tokensUsed": [
+    "--card",
+    "--foreground",
+    "--border",
+    "--destructive",
+    "--destructive-foreground",
+    "--muted-foreground"
+  ],
+  "props": [
+    {
+      "name": "variant",
+      "type": {
+        "kind": "enum",
+        "raw": "\"default\" | \"destructive\""
+      },
+      "required": false,
+      "description": "Visual treatment for neutral or error messaging.",
+      "values": [
+        "default",
+        "destructive"
+      ],
+      "default": "default"
+    },
+    {
+      "name": "children",
+      "type": {
+        "kind": "ReactNode",
+        "raw": "ReactNode"
+      },
+      "required": false,
+      "description": "Optional icon, AlertTitle, and AlertDescription."
+    },
+    {
+      "name": "className",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Optional class names on the alert root."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "default",
+      "destructive"
+    ],
+    "constraints": [
+      "Only default and destructive variants exist."
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_children": [
+      "AlertTitle",
+      "AlertDescription",
+      "decorative SVG icon"
+    ],
+    "valid_parents": [
+      "page content",
+      "form region"
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "role": "alert",
+    "element": "div",
+    "keyboard": {},
+    "focus": {
+      "receives_focus": false
+    },
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

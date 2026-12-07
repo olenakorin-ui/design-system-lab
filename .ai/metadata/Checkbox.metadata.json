@@ -1,0 +1,114 @@
+{
+  "$schema": "./schema.json",
+  "component": "Checkbox",
+  "version": "0.2.0",
+  "status": "stable",
+  "story": "src/components/ui/checkbox.stories.tsx",
+  "descriptionPath": "docs/components/checkbox.md",
+  "tokensUsed": [
+    "--input",
+    "--primary",
+    "--primary-foreground",
+    "--custom-background-dark-input-30",
+    "--custom-outline",
+    "--ring"
+  ],
+  "props": [
+    {
+      "name": "checked",
+      "type": {
+        "kind": "enum",
+        "raw": "boolean | \"indeterminate\""
+      },
+      "required": false,
+      "description": "Controlled state including mixed selection.",
+      "values": [
+        false,
+        true,
+        "indeterminate"
+      ]
+    },
+    {
+      "name": "defaultChecked",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Uncontrolled initial boolean state."
+    },
+    {
+      "name": "disabled",
+      "type": {
+        "kind": "boolean",
+        "raw": "boolean"
+      },
+      "required": false,
+      "description": "Prevents interaction.",
+      "default": false
+    },
+    {
+      "name": "onCheckedChange",
+      "type": {
+        "kind": "function",
+        "raw": "(checked: boolean | \"indeterminate\") => void"
+      },
+      "required": false,
+      "description": "Change callback."
+    },
+    {
+      "name": "id",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Associate with external label."
+    },
+    {
+      "name": "aria-label",
+      "type": {
+        "kind": "string",
+        "raw": "string"
+      },
+      "required": false,
+      "description": "Accessible name when no visible label."
+    }
+  ],
+  "behaviour": {
+    "states": [
+      "unchecked",
+      "checked",
+      "indeterminate",
+      "focus-visible",
+      "disabled",
+      "pressed"
+    ],
+    "provenance": "source"
+  },
+  "composition": {
+    "valid_parents": [
+      "forms",
+      "Table cells"
+    ],
+    "notes": [
+      "Label is external."
+    ],
+    "provenance": "source"
+  },
+  "accessibility": {
+    "role": "checkbox",
+    "keyboard": {
+      "Space": "Toggle"
+    },
+    "focus": {
+      "receives_focus": true,
+      "focus_visible": "3px custom outline"
+    },
+    "notes": [
+      "indeterminate => aria-checked=mixed via Radix"
+    ],
+    "provenance": "source"
+  },
+  "prohibited_combinations": []
+}

@@ -38,6 +38,7 @@ function DropdownMenuSubTrigger({
   children,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger> & {
+  /** Adds extra left padding to align with checkbox/radio item rows. */
   inset?: boolean
 }) {
   return (
@@ -106,7 +107,9 @@ function DropdownMenuItem({
   variant = 'default',
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
+  /** Adds extra left padding to align with checkbox/radio item rows. */
   inset?: boolean
+  /** Visual treatment. destructive styles the item for irreversible actions. */
   variant?: 'default' | 'destructive'
 }) {
   return (
@@ -189,6 +192,7 @@ function DropdownMenuLabel({
   inset,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {
+  /** Adds extra left padding to align with checkbox/radio item rows. */
   inset?: boolean
 }) {
   return (
