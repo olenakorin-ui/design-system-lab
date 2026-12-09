@@ -355,3 +355,28 @@ Figma Mode/Theme is the visual contract. Parity requires matching the kit’s or
 ### Revisit when
 The kit changes Theme brand aliases again; or a product brand collection replaces the shared shadcn kit Theme knobs.
 
+---
+
+## D013 — sidebar-accent-light → orange/100
+
+### Context
+Live Theme re-read of the shadcn kit (Desktop Bridge) showed `colors/sidebar-accent-light` aliases `orange/100` (`#FFEDD5`). The curated repo still had `neutral/100` (`#F5F5F5`) from the prior blue/neutral import. Mode `base/sidebar-accent` Light follows this Theme knob (active nav highlight).
+
+### Options considered
+- Keep neutral sidebar accent and treat orange accent as product-only
+- Align Theme `sidebar-accent-light` to kit `orange/100`
+- Invent additional sidebar accent remaps beyond Figma
+
+### Decision
+Update `theme.color.sidebar-accent-light` → `{primitive.color.orange.100}` and regenerate `src/styles/tokens.css`. Do not invent further remaps.
+
+### Reason
+Figma Theme is SoT for Mode surfaces; active sidebar item uses `sidebar-accent` in light.
+
+### Impact
+- Light Mode `--sidebar-accent` resolves to `#ffedd5`
+- Dark `sidebar-accent` unchanged (`neutral/800`)
+
+### Revisit when
+The kit changes `colors/sidebar-accent-*` again.
+

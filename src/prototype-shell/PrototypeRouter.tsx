@@ -11,6 +11,11 @@ import {
   parseUamScenario,
   type UamScenarioId,
 } from '@/prototypes/user-access-management/mocks/scenarios'
+import { AppShellPage } from '@/prototypes/app-shell/pages/AppShellPage'
+import {
+  APP_SHELL_BASE,
+  APP_SHELL_DEFAULT_PATH,
+} from '@/prototypes/app-shell/nav'
 
 import { PrototypeIndex, usePersistedTheme } from './PrototypeIndex'
 
@@ -77,6 +82,9 @@ export function PrototypeRouter() {
   const isHome = location.pathname === '/' || location.pathname === ''
   const isAccessRequest = location.pathname === '/prototypes/access-request'
   const isUam = location.pathname === '/prototypes/user-access-management'
+  const isAppShell =
+    location.pathname === APP_SHELL_BASE ||
+    location.pathname.startsWith(`${APP_SHELL_BASE}/`)
 
   if (isHome) {
     return (
@@ -125,6 +133,16 @@ export function PrototypeRouter() {
           onScenarioChange={(next) => go(buildUamPath(next))}
           onBack={() => go('/')}
           onRetryError={() => go(buildUamPath('default'), { replace: true })}
+        />
+      ) : isAppShell ? (
+        <AppShellPage
+          pathname={
+            location.pathname === APP_SHELL_BASE
+              ? APP_SHELL_DEFAULT_PATH
+              : location.pathname
+          }
+          onNavigate={(path) => go(path)}
+          onBack={() => go('/')}
         />
       ) : (
         <div className="mx-auto flex w-full max-w-3xl flex-col gap-4 p-8">

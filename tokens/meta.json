@@ -1,5 +1,5 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "architecture": "TailwindCSS → Theme → Mode",
   "decisions": {
     "Decision1": "A",
@@ -8,7 +8,8 @@
     "Decision4": "A",
     "ringOffset": "A",
     "customKeys": "A",
-    "brandTheme": "D012-orange-shadcn-kit"
+    "brandTheme": "D012-orange-shadcn-kit",
+    "sidebarAccent": "D013-orange-100"
   },
   "source": {
     "extractedAt": "2026-09-22T10:50:30.250Z",

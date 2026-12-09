@@ -45,7 +45,7 @@ export const experimentOutcomes = [
 export type ShowcasePrototype = {
   id: string
   name: string
-  status: 'Validated'
+  status: 'Validated' | 'In progress'
   description: string
   /** One-line evidence of DS learning from the experiment */
   evidence: string
@@ -87,6 +87,19 @@ export const showcasePrototypes: ShowcasePrototype[] = [
       'Pagination',
     ],
     route: '/prototypes/user-access-management',
+    cta: 'Open prototype',
+  },
+  {
+    id: 'app-shell',
+    name: 'Prototype app shell',
+    status: 'In progress',
+    description:
+      'App shell from the shadcn kit Master page: sidebar, top bar, and placeholder pages with light/dark and mobile Sheet nav.',
+    evidence:
+      'Exercises Sidebar, Sheet, Avatar, Breadcrumb-ready header, Tabs, and Mode semantic tokens including sidebar-accent.',
+    metadata: ['App shell', 'DS v0.4.3'],
+    capabilities: ['Sidebar', 'Sheet', 'Avatar', 'Tabs', 'Light/Dark', 'md breakpoint'],
+    route: '/prototypes/app',
     cta: 'Open prototype',
   },
 ]

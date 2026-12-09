@@ -1,7 +1,10 @@
 {
   "generated": "2026-12-09",
   "system": "design-system-lab",
-  "token_source": "the shadcn kit (orange Theme brand; D012)",
+  "token_source": "the shadcn kit (orange Theme brand; D012 + D013 sidebar-accent)",
+  "prototypes": [
+    "src/prototypes/app-shell/app-shell.stories.tsx"
+  ],
   "foundations": [
     "src/foundations/colors.stories.tsx",
     "src/foundations/typography.stories.tsx",

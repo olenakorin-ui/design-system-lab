@@ -232,7 +232,7 @@
   },
   "sidebar-accent-light": {
     "$type": "color",
-    "$value": "{primitive.color.neutral.100}"
+    "$value": "{primitive.color.orange.100}"
   },
   "sidebar-accent-dark": {
     "$type": "color",
