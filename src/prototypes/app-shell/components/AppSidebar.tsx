@@ -44,7 +44,7 @@ type AppSidebarProps = {
 }
 
 export function AppSidebar({ activeId, onNavigate }: AppSidebarProps) {
-  const { isMobile, setOpenMobile } = useSidebar()
+  const { isMobile, setOpenMobile, state } = useSidebar()
 
   const go = (item: AppNavItem) => {
     onNavigate(item)
@@ -52,14 +52,23 @@ export function AppSidebar({ activeId, onNavigate }: AppSidebarProps) {
   }
 
   return (
-    <Sidebar collapsible="offcanvas">
-      <SidebarHeader className="gap-0 px-2 pt-2">
-        <div className="flex items-center gap-2 px-2 py-2">
-          <PrototypeMark />
-          <span className="text-sm font-semibold tracking-tight text-sidebar-foreground">
-            Prototype
-          </span>
-        </div>
+    <Sidebar collapsible="icon">
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              type="button"
+              size="lg"
+              className="pointer-events-none"
+              aria-hidden
+            >
+              <PrototypeMark />
+              <span className="text-sm font-semibold tracking-tight">
+                Prototype
+              </span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarHeader>
 
       <SidebarContent>
@@ -101,18 +110,18 @@ export function AppSidebar({ activeId, onNavigate }: AppSidebarProps) {
                   <Avatar size="sm">
                     <AvatarFallback>JD</AvatarFallback>
                   </Avatar>
-                  <div className="grid flex-1 text-left text-sm leading-tight">
+                  <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
                     <span className="truncate font-medium">John Doe</span>
                     <span className="truncate text-xs text-muted-foreground">
                       Enterprise
                     </span>
                   </div>
-                  <ChevronRight className="ml-auto size-4" />
+                  <ChevronRight className="ml-auto size-4 group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 className="w-56"
-                side="top"
+                side={state === 'collapsed' ? 'right' : 'top'}
                 align="start"
                 sideOffset={8}
               >

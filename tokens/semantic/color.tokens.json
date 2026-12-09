@@ -228,7 +228,7 @@
     },
     "primary-foreground": {
       "$type": "color",
-      "$value": "{theme.color.primary-foreground-dark}"
+      "$value": "{theme.color.primary-foreground-light}"
     },
     "ring": {
       "$type": "color",

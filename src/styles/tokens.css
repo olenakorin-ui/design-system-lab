@@ -494,7 +494,7 @@
   --popover: var(--theme-popover-dark);
   --popover-foreground: var(--theme-popover-foreground-dark);
   --primary: var(--theme-primary-dark);
-  --primary-foreground: var(--theme-primary-foreground-dark);
+  --primary-foreground: var(--theme-primary-foreground-light);
   --ring: var(--theme-ring-dark);
   --ring-offset: var(--theme-background-dark);
   --secondary: var(--theme-secondary-dark);

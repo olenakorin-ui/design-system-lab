@@ -3482,7 +3482,8 @@
         "Light",
         "Dark"
       ],
-      "themeAlias": "colors/primary-foreground-{light|dark}"
+      "themeAlias": "colors/primary-foreground-light (Light + Dark; D014 — Mode Dark aliases light Theme knob)",
+      "notes": "Kit Mode Dark base/primary-foreground → primary-foreground-light, not primary-foreground-dark"
     },
     {
       "figma": "base/ring",

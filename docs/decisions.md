@@ -380,3 +380,28 @@ Figma Theme is SoT for Mode surfaces; active sidebar item uses `sidebar-accent` 
 ### Revisit when
 The kit changes `colors/sidebar-accent-*` again.
 
+---
+
+## D014 — Mode Dark `primary-foreground` follows `primary-foreground-light`
+
+### Context
+Live Mode re-read of the shadcn kit (Desktop Bridge) showed `base/primary-foreground` in Dark aliases `colors/primary-foreground-light` (`neutral/50`, `#FAFAFA`), not `colors/primary-foreground-dark` (`neutral/900`). Theme still keeps both knobs; Dark Mode points at the light Theme knob so primary actions on orange keep light text. The curated repo had semantic dark `primary-foreground` → `primary-foreground-dark` (`#171717`).
+
+### Options considered
+- Keep Theme-dark alias and treat Mode wiring as a Figma quirk
+- Align semantic dark `primary-foreground` to `{theme.color.primary-foreground-light}` to match Mode
+- Change Theme `primary-foreground-dark` itself to neutral/50 (would invent vs Theme collection)
+
+### Decision
+Update semantic dark `primary-foreground` → `{theme.color.primary-foreground-light}` and hand-sync `.dark --primary-foreground` in `src/styles/tokens.css` to `var(--theme-primary-foreground-light)` (`#fafafa`). Leave Theme `primary-foreground-dark` unchanged. Do not invent remaps.
+
+### Reason
+Mode is SoT for semantic surfaces/controls; Dark Mode already aliases the light Theme knob.
+
+### Impact
+- Dark `--primary-foreground` resolves to `#fafafa`
+- Theme `primary-foreground-dark` remains `neutral/900` for any direct Theme consumers
+
+### Revisit when
+The kit changes Mode `base/primary-foreground` Dark alias.
+
