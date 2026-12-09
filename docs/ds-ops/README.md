@@ -78,13 +78,12 @@ Need the Figma MCP added in Cursor's MCP settings and signed in. The official Fi
 
 ## Figma targets
 
-Links received 2026-12-07; not yet opened or audited.
+Open files in Figma Desktop with the Desktop Bridge. Do not commit client/product file display names, file keys, or Figma URLs in public docs.
 
-| Name | File key | Node | Link |
-|---|---|---|---|
-| Design System V2 (lab token source) | `ZllxQplWi5QJcNeUHeY8T3` | (none given) | https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2 |
-| Project A (real estate team management tool) | `vO70p5DzJiryXnzhismTFa` | `791-49489` | https://www.figma.com/design/vO70p5DzJiryXnzhismTFa?node-id=791-49489 |
-| Project B (learning platform) | `IWXUgZkO42Gv1kVM02TAqkAp` | `20976-123396` | https://www.figma.com/design/IWXUgZkO42Gv1kVM02TAqkAp?node-id=20976-123396 |
+| Name | Notes |
+|---|---|
+| the shadcn kit | Current Theme/Mode SoT (orange brand); inspect via Desktop Bridge |
+| Design System V2 (historical) | Prior blue/neutral import (D003/D004); no longer SoT |
 
 ## Reports
 

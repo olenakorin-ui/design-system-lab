@@ -393,7 +393,7 @@
   --theme-card-foreground-dark: #fafafa;
   --theme-card-foreground-light: #0a0a0a;
   --theme-card-light: #ffffff;
-  --theme-chart-1-dark: #1d4ed8;
+  --theme-chart-1-dark: #ea580c;
   --theme-chart-1-light: #ea580c;
   --theme-chart-2-dark: #10b981;
   --theme-chart-2-light: #0d9488;
@@ -419,10 +419,10 @@
   --theme-popover-foreground-dark: #fafafa;
   --theme-popover-foreground-light: #0a0a0a;
   --theme-popover-light: #ffffff;
-  --theme-primary-dark: #e5e5e5;
+  --theme-primary-dark: #ea580c;
   --theme-primary-foreground-dark: #171717;
   --theme-primary-foreground-light: #fafafa;
-  --theme-primary-light: #2563eb;
+  --theme-primary-light: #ea580c;
   --theme-ring-dark: #737373;
   --theme-ring-light: #a3a3a3;
   --theme-secondary-dark: #262626;
@@ -439,7 +439,7 @@
   --theme-sidebar-foreground-dark: #fafafa;
   --theme-sidebar-foreground-light: #0a0a0a;
   --theme-sidebar-light: #fafafa;
-  --theme-sidebar-primary-dark: #1d4ed8;
+  --theme-sidebar-primary-dark: #ea580c;
   --theme-sidebar-primary-foreground-dark: #fafafa;
   --theme-sidebar-primary-foreground-light: #fafafa;
   --theme-sidebar-primary-light: #171717;

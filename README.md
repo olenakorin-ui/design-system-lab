@@ -12,7 +12,7 @@ An AI-ready design system and prototype lab by Olena Korin. It is built Figma-fi
 
 **Components (v0.2.0):** Button, Input, Checkbox, Badge, Select, Alert, Tabs, Dialog, Dropdown Menu, Table, Empty State, Skeleton, Pagination.
 
-**Token pipeline (v0.4.1):** Figma variables are exported into versioned JSON under `tokens/`, then turned into CSS for the app and Storybook.
+**Token pipeline (v0.4.2):** Figma variables from **the shadcn kit** (orange Theme brand) live in versioned JSON under `tokens/`, then generate CSS for the app and Storybook.
 
 **Storybook:** component docs and states for Light/Dark review (`npm run storybook`).
 
@@ -24,11 +24,11 @@ An AI-ready design system and prototype lab by Olena Korin. It is built Figma-fi
 
 ## How tokens work
 
-Figma is the source of truth for design tokens; code follows that source.
+**The shadcn kit** (Desktop Bridge) is the source of truth for Theme/Mode brand tokens; code follows that source (D012).
 
-1. Input: `tokens/_raw/figma-export.json` (Figma variable export snapshot)
-2. Generator: `python3 scripts/migrate-tokens.py`
-3. Output: versioned files under `tokens/{primitive,theme,semantic,custom,mappings}/` and generated CSS at `src/styles/tokens.css`
+1. Input: curated `tokens/{primitive,theme,semantic,custom}/**/*.tokens.json` (full raw re-export from the kit is a follow-up)
+2. Generator: `python3 scripts/migrate-tokens.py` (from a raw export) or CSS regen from curated JSON
+3. Output: versioned token JSON + generated CSS at `src/styles/tokens.css`
 
 See `docs/token-spec.md` for the architecture and naming rules.
 

@@ -65,7 +65,7 @@ Component accessibility QA indicates stronger or weaker boundaries are needed.
 ## D003 — Import Design System V2 Figma tokens as v0.3 source
 
 ### Context
-The lab v0.2 palette (cool-neutral + indigo/violet) was a placeholder direction. The working Figma file [Design System V2](https://www.figma.com/design/ZllxQplWi5QJcNeUHeY8T3/Design-System-V2?node-id=580-9181) already contains a complete shadcn/ui variable set.
+The lab v0.2 palette (cool-neutral + indigo/violet) was a placeholder direction. The working Figma file **Design System V2 (historical)** already contained a complete shadcn/ui variable set (imported as v0.3).
 
 ### Options considered
 - Keep v0.2 lab values and only document Figma separately
@@ -317,4 +317,41 @@ Nothing to keep in sync inside a public repo, no copied files, and the skills' r
 
 ### Revisit when
 The pack changes materially, Cursor gains native support, or the clone cannot be read from Cursor.
+
+---
+
+## D012 — Orange shadcn kit wins for Theme brand aliases
+
+### Context
+D003/D004 locked production Theme brand aliases to the prior Design System V2 blue/neutral shadcn defaults (`primary-light` → `blue/600`, dark `primary` → `neutral/200`, dark `sidebar-primary` / `chart-1` → `blue/700`). The working visual system is now the orange **shadcn kit** (Desktop Bridge). Live re-read confirmed Theme aliases:
+
+| Theme token | Alias | Resolved |
+|---|---|---|
+| `colors/primary-light` | `orange/600` | `#EA580C` |
+| `colors/primary-dark` | `orange/600` | `#EA580C` |
+| `colors/sidebar-primary-dark` | `orange/600` | `#EA580C` |
+| `colors/chart-1-light` | `orange/600` | `#EA580C` |
+| `colors/chart-1-dark` | `orange/600` | `#EA580C` |
+
+Ring, sidebar-ring, and other neutrals are unchanged in the kit.
+
+### Options considered
+- Keep D004 blue/neutral Theme knobs and treat orange as a product override only
+- Adopt the orange kit Theme aliases as the lab SoT; leave non-orange kit values untouched
+- Invent additional orange remaps (ring, sidebar-primary light, remaining charts) beyond Figma
+
+### Decision
+**Orange shadcn kit wins** for Theme brand paths above. Update curated `tokens/theme/color.tokens.json` and regenerate `src/styles/tokens.css`. Do not invent remaps the kit did not change. D004 Decision1=A (blue/neutral wins) is superseded for brand/primary Theme aliases; architecture Decisions 2–4 (no lab-only status, normalize + mappings, three-tier) remain in force. Do not commit client or Figma file display names in public repo docs — refer to **the shadcn kit**.
+
+### Reason
+Figma Mode/Theme is the visual contract. Parity requires matching the kit’s orange primary (light + dark), dark sidebar-primary, and chart-1 without inventing extras.
+
+### Impact
+- `primary-light`, `primary-dark`, `sidebar-primary-dark`, `chart-1-dark` → `{primitive.color.orange.600}`
+- CSS Theme knobs resolve to `#ea580c`; Mode semantic `--primary` / `--sidebar-primary` / `--chart-1` follow
+- AGENTS.md SoT points at the shadcn kit; Geist must be loaded in app/Storybook
+- Full raw re-export of the kit into `tokens/_raw/` remains a follow-up (regen CSS from curated JSON for this change)
+
+### Revisit when
+The kit changes Theme brand aliases again; or a product brand collection replaces the shared shadcn kit Theme knobs.
 

@@ -6,7 +6,7 @@
   },
   "primary-light": {
     "$type": "color",
-    "$value": "{primitive.color.blue.600}"
+    "$value": "{primitive.color.orange.600}"
   },
   "foreground-light": {
     "$type": "color",
@@ -95,7 +95,7 @@
   },
   "chart-1-dark": {
     "$type": "color",
-    "$value": "{primitive.color.blue.700}"
+    "$value": "{primitive.color.orange.600}"
   },
   "chart-2-light": {
     "$type": "color",
@@ -131,7 +131,7 @@
   },
   "primary-dark": {
     "$type": "color",
-    "$value": "{primitive.color.neutral.200}"
+    "$value": "{primitive.color.orange.600}"
   },
   "accent-light": {
     "$type": "color",
@@ -220,7 +220,7 @@
   },
   "sidebar-primary-dark": {
     "$type": "color",
-    "$value": "{primitive.color.blue.700}"
+    "$value": "{primitive.color.orange.600}"
   },
   "sidebar-primary-foreground-light": {
     "$type": "color",

@@ -1,6 +1,13 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-09",
   "system": "design-system-lab",
+  "token_source": "the shadcn kit (orange Theme brand; D012)",
+  "foundations": [
+    "src/foundations/colors.stories.tsx",
+    "src/foundations/typography.stories.tsx",
+    "src/foundations/radius.stories.tsx",
+    "src/foundations/shadows.stories.tsx"
+  ],
   "component_count": 13,
   "coverage": {
     "props": "100%",
