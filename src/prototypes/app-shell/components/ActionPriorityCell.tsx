@@ -16,12 +16,15 @@ const config: Record<
   low: { Icon: ChevronsDown, className: 'text-priority-low' },
 }
 
+/** Kit Priority: Show text = false — icon only, label for assistive tech. */
 export function ActionPriorityCell({ priority }: { priority: ActionPriority }) {
   const { Icon, className } = config[priority]
   return (
-    <span className={cn('inline-flex items-center gap-1 text-sm', className)}>
+    <span
+      className={cn('inline-flex items-center justify-center', className)}
+      aria-label={ACTION_PRIORITY_LABEL[priority]}
+    >
       <Icon className="size-4 shrink-0" aria-hidden />
-      <span className="hidden sm:inline">{ACTION_PRIORITY_LABEL[priority]}</span>
     </span>
   )
 }

@@ -434,10 +434,10 @@
   --theme-primary-foreground-dark: #171717;
   --theme-primary-foreground-light: #fafafa;
   --theme-primary-light: #ea580c;
-  --theme-priority-high-dark: #dc2626;
+  --theme-priority-high-dark: #f87171;
   --theme-priority-high-light: #dc2626;
-  --theme-priority-low-dark: #3b82f6;
-  --theme-priority-low-light: #3b82f6;
+  --theme-priority-low-dark: #10b981;
+  --theme-priority-low-light: #0d9488;
   --theme-priority-medium-dark: #fb923c;
   --theme-priority-medium-light: #fb923c;
   --theme-ring-dark: #737373;

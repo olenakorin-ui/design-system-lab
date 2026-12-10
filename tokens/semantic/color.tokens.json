@@ -6,7 +6,7 @@
       "light",
       "dark"
     ],
-    "note": "Normalized from Mode base/*; aliases Theme colors/*-light|dark (or modeBaseThemeTargets override) Kit overlays: D012 orange brand, D013 sidebar-accent, D014 dark primary-foreground\u2192light knob, D015 status/priority.",
+    "note": "Normalized from Mode base/*; aliases Theme colors/*-light|dark (or modeBaseThemeTargets override) Kit overlays: D012 orange brand, D013 sidebar-accent, D014 dark primary-foreground\u2192light knob, D015 status/priority, D016 priority strokes (destructive/chart-2).",
     "modeBaseThemeTargets": {
       "ring-offset": "background"
     }

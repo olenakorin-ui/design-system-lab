@@ -10,4 +10,4 @@ Prototype: `/prototypes/app/actions` inside the app shell. Compared against the 
 
 Kit reference frames: light + dark siblings on the Actions page (no separate mobile content frame; mobile uses shell Sheet chrome + stacked filters / horizontal table scroll).
 
-Tokens: D015 status + priority Mode colors.
+Tokens: D015 status + priority Mode colors; D016 priority strokes (High→destructive, Low→chart-2). Priority cell is icon-only.

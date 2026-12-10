@@ -430,3 +430,26 @@ Mode now includes status; D004 revisit condition is met. Priority fills are expl
 ### Revisit when
 Kit adds distinct dark Priority fills or renames status Mode paths.
 
+## D016 — Priority icon strokes remapped to live kit bindings
+
+### Context
+Re-read of Actions home / Default list showed Priority component **icon strokes** no longer match D015’s fill snapshot: High → Mode `base/destructive` (red/600 light, red/400 dark), Medium → `orange/400`, Low → Mode `base/chart-2` (teal/600 light, emerald/500 dark). Hidden Priority text still referenced blue/500 for Low; visible UI is stroke-only (`Show text` = false).
+
+### Options considered
+- A — Update Theme `priority-*` knobs to the live stroke primitives (keep Mode `priority-*` API)
+- B — Drop `priority-*` and use `destructive` / `chart-2` / raw orange in components
+- C — Keep blue/500 Low from D015 despite stroke change
+
+### Decision
+**A.** Remap `priority-high` → red/600|red/400, `priority-low` → teal/600|emerald/500 (same resolved values as destructive / chart-2). Medium unchanged. Prototype Priority cell is icon-only with accessible name.
+
+### Reason
+Matches what the kit paints on the Actions table without inventing hues; preserves the `priority-*` semantic API from D015.
+
+### Impact
+- `tokens/theme/color.tokens.json`, migrate overlays, regenerated `tokens.css`
+- `ActionPriorityCell` icon-only
+
+### Revisit when
+Kit adds dedicated Mode `priority-*` variables or changes chart-2 / destructive aliases.
+

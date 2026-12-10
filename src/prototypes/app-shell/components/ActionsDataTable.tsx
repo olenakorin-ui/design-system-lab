@@ -62,16 +62,22 @@ import {
 import { ActionPriorityCell } from './ActionPriorityCell'
 import { ActionStatusBadge } from './ActionStatusBadge'
 
+/** Kit copy shape: "Dec 2, 2026 2:10 am" (no comma before time; lowercase am/pm). */
 function formatDueDate(iso: string) {
   const d = new Date(iso)
-  return d.toLocaleString('en-US', {
+  const date = d.toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-    hour12: true,
   })
+  const time = d
+    .toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    })
+    .toLowerCase()
+  return `${date} ${time}`
 }
 
 const columns: ColumnDef<ActionRow>[] = [
@@ -148,7 +154,7 @@ const columns: ColumnDef<ActionRow>[] = [
     accessorKey: 'id',
     header: 'ID',
     cell: ({ row }) => (
-      <Badge variant="outline" className="font-normal">
+      <Badge variant="secondary" className="font-normal">
         {row.original.id}
       </Badge>
     ),

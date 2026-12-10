@@ -77,13 +77,14 @@ KIT_THEME_COLOR_OVERLAYS: dict[str, str] = {
     "status-incomplete-foreground-dark": "{primitive.color.red.500}",
     "status-incomplete-text-light": "{primitive.color.red.600}",
     "status-incomplete-text-dark": "{primitive.color.red.50}",
-    # D015 — Priority fills (same primitive both modes; kit has no L/D split)
+    # D015/D016 — Priority icon strokes from live kit Priority component
+    # High → Mode destructive; Medium → orange/400; Low → Mode chart-2
     "priority-high-light": "{primitive.color.red.600}",
-    "priority-high-dark": "{primitive.color.red.600}",
+    "priority-high-dark": "{primitive.color.red.400}",
     "priority-medium-light": "{primitive.color.orange.400}",
     "priority-medium-dark": "{primitive.color.orange.400}",
-    "priority-low-light": "{primitive.color.blue.500}",
-    "priority-low-dark": "{primitive.color.blue.500}",
+    "priority-low-light": "{primitive.color.teal.600}",
+    "priority-low-dark": "{primitive.color.emerald.500}",
 }
 
 KIT_SEMANTIC_MODE_KEYS = (
@@ -128,7 +129,8 @@ def apply_kit_overlays(theme_color: dict, semantic: dict, mappings: list[dict]) 
     note = semantic["meta"].get("note", "")
     kit_note = (
         "Kit overlays: D012 orange brand, D013 sidebar-accent, "
-        "D014 dark primary-foreground→light knob, D015 status/priority."
+        "D014 dark primary-foreground→light knob, D015 status/priority, "
+        "D016 priority strokes (destructive/chart-2)."
     )
     semantic["meta"]["note"] = f"{note} {kit_note}".strip() if note else kit_note
 
@@ -829,6 +831,7 @@ def main() -> None:
                 "sidebarAccent": "D013-orange-100",
                 "primaryForegroundDark": "D014-mode-dark-uses-light-knob",
                 "statusAndPriority": "D015-kit-status-and-priority",
+                "priorityStrokes": "D016-priority-destructive-chart2",
             },
             "source": scrub_export_meta(export["meta"]),
             "labOnlyRemoved": sorted(LAB_ONLY_FORBIDDEN),

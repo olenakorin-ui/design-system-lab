@@ -11,7 +11,8 @@
     "brandTheme": "D012-orange-shadcn-kit",
     "sidebarAccent": "D013-orange-100",
     "primaryForegroundDark": "D014-mode-dark-uses-light-knob",
-    "statusAndPriority": "D015-kit-status-and-priority"
+    "statusAndPriority": "D015-kit-status-and-priority",
+    "priorityStrokes": "D016-priority-destructive-chart2"
   },
   "source": {
     "extractedAt": "2026-09-22T10:50:30.250Z",

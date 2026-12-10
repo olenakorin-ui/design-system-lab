@@ -333,7 +333,7 @@
   },
   "priority-high-dark": {
     "$type": "color",
-    "$value": "{primitive.color.red.600}"
+    "$value": "{primitive.color.red.400}"
   },
   "priority-medium-light": {
     "$type": "color",
@@ -345,10 +345,10 @@
   },
   "priority-low-light": {
     "$type": "color",
-    "$value": "{primitive.color.blue.500}"
+    "$value": "{primitive.color.teal.600}"
   },
   "priority-low-dark": {
     "$type": "color",
-    "$value": "{primitive.color.blue.500}"
+    "$value": "{primitive.color.emerald.500}"
   }
 }
