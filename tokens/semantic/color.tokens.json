@@ -6,7 +6,7 @@
       "light",
       "dark"
     ],
-    "note": "Normalized from Mode base/*; aliases Theme colors/*-light|dark (or modeBaseThemeTargets override)",
+    "note": "Normalized from Mode base/*; aliases Theme colors/*-light|dark (or modeBaseThemeTargets override) Kit overlays: D012 orange brand, D013 sidebar-accent, D014 dark primary-foreground\u2192light knob, D015 status/priority.",
     "modeBaseThemeTargets": {
       "ring-offset": "background"
     }
@@ -143,6 +143,50 @@
     "sidebar-ring": {
       "$type": "color",
       "$value": "{theme.color.sidebar-ring-light}"
+    },
+    "status-inprogress-foreground": {
+      "$type": "color",
+      "$value": "{theme.color.status-inprogress-foreground-light}"
+    },
+    "status-inprogress-text": {
+      "$type": "color",
+      "$value": "{theme.color.status-inprogress-text-light}"
+    },
+    "status-todo-foreground": {
+      "$type": "color",
+      "$value": "{theme.color.status-todo-foreground-light}"
+    },
+    "status-todo-text": {
+      "$type": "color",
+      "$value": "{theme.color.status-todo-text-light}"
+    },
+    "status-complete-foreground": {
+      "$type": "color",
+      "$value": "{theme.color.status-complete-foreground-light}"
+    },
+    "status-complete-text": {
+      "$type": "color",
+      "$value": "{theme.color.status-complete-text-light}"
+    },
+    "status-incomplete-foreground": {
+      "$type": "color",
+      "$value": "{theme.color.status-incomplete-foreground-light}"
+    },
+    "status-incomplete-text": {
+      "$type": "color",
+      "$value": "{theme.color.status-incomplete-text-light}"
+    },
+    "priority-high": {
+      "$type": "color",
+      "$value": "{theme.color.priority-high-light}"
+    },
+    "priority-medium": {
+      "$type": "color",
+      "$value": "{theme.color.priority-medium-light}"
+    },
+    "priority-low": {
+      "$type": "color",
+      "$value": "{theme.color.priority-low-light}"
     }
   },
   "dark": {
@@ -277,6 +321,50 @@
     "sidebar-ring": {
       "$type": "color",
       "$value": "{theme.color.sidebar-ring-dark}"
+    },
+    "status-inprogress-foreground": {
+      "$type": "color",
+      "$value": "{theme.color.status-inprogress-foreground-dark}"
+    },
+    "status-inprogress-text": {
+      "$type": "color",
+      "$value": "{theme.color.status-inprogress-text-dark}"
+    },
+    "status-todo-foreground": {
+      "$type": "color",
+      "$value": "{theme.color.status-todo-foreground-dark}"
+    },
+    "status-todo-text": {
+      "$type": "color",
+      "$value": "{theme.color.status-todo-text-dark}"
+    },
+    "status-complete-foreground": {
+      "$type": "color",
+      "$value": "{theme.color.status-complete-foreground-dark}"
+    },
+    "status-complete-text": {
+      "$type": "color",
+      "$value": "{theme.color.status-complete-text-dark}"
+    },
+    "status-incomplete-foreground": {
+      "$type": "color",
+      "$value": "{theme.color.status-incomplete-foreground-dark}"
+    },
+    "status-incomplete-text": {
+      "$type": "color",
+      "$value": "{theme.color.status-incomplete-text-dark}"
+    },
+    "priority-high": {
+      "$type": "color",
+      "$value": "{theme.color.priority-high-dark}"
+    },
+    "priority-medium": {
+      "$type": "color",
+      "$value": "{theme.color.priority-medium-dark}"
+    },
+    "priority-low": {
+      "$type": "color",
+      "$value": "{theme.color.priority-low-dark}"
     }
   }
 }

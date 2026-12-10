@@ -7,6 +7,7 @@ import {
 import { AppHeader } from './components/AppHeader'
 import { AppSidebar } from './components/AppSidebar'
 import { matchAppPath, type AppNavItem } from './nav'
+import { ActionsPage } from './pages/ActionsPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 
 export type AppShellProps = {
@@ -25,7 +26,6 @@ export function AppShell({
   defaultSidebarOpen = true,
 }: AppShellProps) {
   const active = matchAppPath(pathname)
-  const showActionsChrome = active.id === 'actions'
 
   const handleNav = (item: AppNavItem) => {
     onNavigate(item.path)
@@ -37,10 +37,11 @@ export function AppShell({
         <AppSidebar activeId={active.id} onNavigate={handleNav} />
         <SidebarInset>
           <AppHeader forceMobileChrome={forceMobileChrome} />
-          <PlaceholderPage
-            title={active.label}
-            showActionsChrome={showActionsChrome}
-          />
+          {active.id === 'actions' ? (
+            <ActionsPage />
+          ) : (
+            <PlaceholderPage title={active.label} />
+          )}
         </SidebarInset>
       </SidebarProvider>
     </TooltipProvider>

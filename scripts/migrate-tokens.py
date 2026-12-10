@@ -6,8 +6,10 @@ Writes: tokens/{meta,primitive,theme,semantic,custom,mappings}/...
         src/styles/tokens.css (GENERATED)
         tokens/_validation-report.json
 
-Decisions: 1=A (Figma blue/neutral), 2=B (no lab-only semantics),
+Decisions: 1=A (Figma blue/neutral baseline export), 2=B (no lab-only semantics),
            3=B (normalize + mappings), 4=A (Tailwind → Theme → Mode).
+Kit overlays (D012–D015) are applied after the V2 export build so Theme/Mode
+match the orange shadcn kit without inventing tokens.
 """
 
 from __future__ import annotations
@@ -44,6 +46,104 @@ LAB_ONLY_FORBIDDEN = {
     "focus-ring",
     "brand",
 }
+
+# Curated shadcn-kit Theme color overlays (not in V2 raw export). D012–D015.
+KIT_THEME_COLOR_OVERLAYS: dict[str, str] = {
+    # D012 — orange brand Theme knobs
+    "primary-light": "{primitive.color.orange.600}",
+    "primary-dark": "{primitive.color.orange.600}",
+    "sidebar-primary-dark": "{primitive.color.orange.600}",
+    "chart-1-light": "{primitive.color.orange.600}",
+    "chart-1-dark": "{primitive.color.orange.600}",
+    # D013
+    "sidebar-accent-light": "{primitive.color.orange.100}",
+    # Theme primary-foreground knobs (Mode Dark remapped in semantic — D014)
+    "primary-foreground-light": "{primitive.color.neutral.50}",
+    "primary-foreground-dark": "{primitive.color.neutral.900}",
+    # D015 — kit Mode status-* (Theme knobs)
+    "status-inprogress-foreground-light": "{primitive.color.violet.100}",
+    "status-inprogress-foreground-dark": "{primitive.color.violet.400}",
+    "status-inprogress-text-light": "{primitive.color.violet.900}",
+    "status-inprogress-text-dark": "{primitive.color.violet.50}",
+    "status-todo-foreground-light": "{primitive.color.orange.100}",
+    "status-todo-foreground-dark": "{primitive.color.orange.400}",
+    "status-todo-text-light": "{primitive.color.orange.700}",
+    "status-todo-text-dark": "{primitive.color.orange.50}",
+    "status-complete-foreground-light": "{primitive.color.green.100}",
+    "status-complete-foreground-dark": "{primitive.color.green.600}",
+    "status-complete-text-light": "{primitive.color.green.800}",
+    "status-complete-text-dark": "{primitive.color.green.50}",
+    "status-incomplete-foreground-light": "{primitive.color.red.100}",
+    "status-incomplete-foreground-dark": "{primitive.color.red.500}",
+    "status-incomplete-text-light": "{primitive.color.red.600}",
+    "status-incomplete-text-dark": "{primitive.color.red.50}",
+    # D015 — Priority fills (same primitive both modes; kit has no L/D split)
+    "priority-high-light": "{primitive.color.red.600}",
+    "priority-high-dark": "{primitive.color.red.600}",
+    "priority-medium-light": "{primitive.color.orange.400}",
+    "priority-medium-dark": "{primitive.color.orange.400}",
+    "priority-low-light": "{primitive.color.blue.500}",
+    "priority-low-dark": "{primitive.color.blue.500}",
+}
+
+KIT_SEMANTIC_MODE_KEYS = (
+    "status-inprogress-foreground",
+    "status-inprogress-text",
+    "status-todo-foreground",
+    "status-todo-text",
+    "status-complete-foreground",
+    "status-complete-text",
+    "status-incomplete-foreground",
+    "status-incomplete-text",
+    "priority-high",
+    "priority-medium",
+    "priority-low",
+)
+
+
+def apply_kit_overlays(theme_color: dict, semantic: dict, mappings: list[dict]) -> None:
+    """Apply shadcn-kit Theme/Mode overlays (D012–D015) onto V2 export output."""
+    for key, value in KIT_THEME_COLOR_OVERLAYS.items():
+        theme_color[key] = {"$type": "color", "$value": value}
+
+    for name in KIT_SEMANTIC_MODE_KEYS:
+        semantic["light"][name] = alias(f"theme.color.{name}-light")
+        semantic["dark"][name] = alias(f"theme.color.{name}-dark")
+        mappings.append(
+            {
+                "figma": f"base/{name}",
+                "figmaCollection": "3. Mode",
+                "codePath": f"semantic.color.{{mode}}.{name}",
+                "cssVar": css_name_from_path(name),
+                "tier": "semantic",
+                "modes": ["Light", "Dark"],
+                "themeAlias": f"colors/{name}-{{light|dark}}",
+                "note": "D015 — kit Mode status/priority (not in V2 raw export)",
+            }
+        )
+
+    # D014 — Mode Dark primary-foreground uses the light Theme knob
+    semantic["dark"]["primary-foreground"] = alias("theme.color.primary-foreground-light")
+    semantic.setdefault("meta", {})
+    note = semantic["meta"].get("note", "")
+    kit_note = (
+        "Kit overlays: D012 orange brand, D013 sidebar-accent, "
+        "D014 dark primary-foreground→light knob, D015 status/priority."
+    )
+    semantic["meta"]["note"] = f"{note} {kit_note}".strip() if note else kit_note
+
+
+def scrub_export_meta(meta: dict) -> dict:
+    """Public meta must not include Figma file keys or product display names."""
+    return {
+        "extractedAt": meta.get("extractedAt"),
+        "assembledFrom": meta.get("assembledFrom"),
+        "textStyleCount": meta.get("textStyleCount"),
+        "effectStyleCount": meta.get("effectStyleCount"),
+        "totalVariables": meta.get("totalVariables"),
+        "decisions": meta.get("decisions"),
+        "label": "Design System V2 (historical)",
+    }
 
 
 def dump(path: Path, data: object) -> None:
@@ -575,9 +675,7 @@ def build_css(stores: dict, semantic: dict, alpha: dict, recipes: dict, prim_col
     lines.append("")
     lines.append("  /* Semantic (Mode / Light) */")
     for name in sorted(semantic["light"]):
-        theme_stem = theme_targets.get(name, name)
-        theme_key = f"{theme_stem}-light"
-        lines.append(f"  {css_name_from_path(name)}: var({css_name_from_path(f'theme.{theme_key}')});")
+        lines.append(f"  {css_name_from_path(name)}: {_semantic_css_ref(semantic['light'][name], name, 'light', theme_targets)};")
     lines.append("")
     lines.append("  /* Theme color knobs (light-facing defaults + resolved) */")
     for key in sorted(k for k in stores["theme"]["color"] if k != "meta"):
@@ -593,9 +691,7 @@ def build_css(stores: dict, semantic: dict, alpha: dict, recipes: dict, prim_col
     lines.append("")
     lines.append(".dark {")
     for name in sorted(semantic["dark"]):
-        theme_stem = theme_targets.get(name, name)
-        theme_key = f"{theme_stem}-dark"
-        lines.append(f"  {css_name_from_path(name)}: var({css_name_from_path(f'theme.{theme_key}')});")
+        lines.append(f"  {css_name_from_path(name)}: {_semantic_css_ref(semantic['dark'][name], name, 'dark', theme_targets)};")
     for step in sorted(alpha["dark"], key=lambda s: int(s) if str(s).isdigit() else s):
         tok = alpha["dark"][step]
         lines.append(f"  {css_name_from_path(f'alpha.{step}')}: {resolve_color_value(tok, stores)};")
@@ -605,6 +701,16 @@ def build_css(stores: dict, semantic: dict, alpha: dict, recipes: dict, prim_col
     lines.append("}")
     lines.append("")
     return "\n".join(lines)
+
+
+def _semantic_css_ref(tok: dict, name: str, mode: str, theme_targets: dict) -> str:
+    """Emit CSS var() from semantic $value (honors D014 remaps); fallback to Theme stem."""
+    val = tok.get("$value")
+    if isinstance(val, str) and val.startswith("{theme.color.") and val.endswith("}"):
+        theme_key = val[len("{theme.color.") : -1]
+        return f"var({css_name_from_path(f'theme.{theme_key}')})"
+    theme_stem = theme_targets.get(name, name)
+    return f"var({css_name_from_path(f'theme.{theme_stem}-{mode}')})"
 
 
 def validate(stores: dict, mappings: list[dict], semantic: dict) -> dict:
@@ -688,6 +794,7 @@ def main() -> None:
     all_mappings.extend(m)
     semantic, alpha, m = build_semantic(export)
     all_mappings.extend(m)
+    apply_kit_overlays(theme_color, semantic, all_mappings)
     recipes, layout, m = build_custom(export)
     all_mappings.extend(m)
 
@@ -705,11 +812,11 @@ def main() -> None:
         "custom": {"mode-recipes": recipes, "layout": layout},
     }
 
-    # Write meta
+    # Write meta (scrubbed — no Figma file keys / product names in public commits)
     dump(
         TOKENS / "meta.json",
         {
-            "version": "0.4.1",
+            "version": "0.4.5",
             "architecture": "TailwindCSS → Theme → Mode",
             "decisions": {
                 "Decision1": "A",
@@ -718,14 +825,19 @@ def main() -> None:
                 "Decision4": "A",
                 "ringOffset": "A",
                 "customKeys": "A",
+                "brandTheme": "D012-orange-shadcn-kit",
+                "sidebarAccent": "D013-orange-100",
+                "primaryForegroundDark": "D014-mode-dark-uses-light-knob",
+                "statusAndPriority": "D015-kit-status-and-priority",
             },
-            "source": export["meta"],
+            "source": scrub_export_meta(export["meta"]),
             "labOnlyRemoved": sorted(LAB_ONLY_FORBIDDEN),
             "tiers": ["primitive", "theme", "semantic", "custom", "mappings"],
             "css": "src/styles/tokens.css",
             "generator": "scripts/migrate-tokens.py",
             "assembler": "scripts/assemble-live-export.py",
             "liveExport": "tokens/_raw/figma-export.live.json",
+            "activeFigmaSource": "the shadcn kit (Desktop Bridge; orange Theme brand)",
         },
     )
 

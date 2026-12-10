@@ -367,6 +367,9 @@
   --popover-foreground: var(--theme-popover-foreground-light);
   --primary: var(--theme-primary-light);
   --primary-foreground: var(--theme-primary-foreground-light);
+  --priority-high: var(--theme-priority-high-light);
+  --priority-low: var(--theme-priority-low-light);
+  --priority-medium: var(--theme-priority-medium-light);
   --ring: var(--theme-ring-light);
   --ring-offset: var(--theme-background-light);
   --secondary: var(--theme-secondary-light);
@@ -379,6 +382,14 @@
   --sidebar-primary: var(--theme-sidebar-primary-light);
   --sidebar-primary-foreground: var(--theme-sidebar-primary-foreground-light);
   --sidebar-ring: var(--theme-sidebar-ring-light);
+  --status-complete-foreground: var(--theme-status-complete-foreground-light);
+  --status-complete-text: var(--theme-status-complete-text-light);
+  --status-incomplete-foreground: var(--theme-status-incomplete-foreground-light);
+  --status-incomplete-text: var(--theme-status-incomplete-text-light);
+  --status-inprogress-foreground: var(--theme-status-inprogress-foreground-light);
+  --status-inprogress-text: var(--theme-status-inprogress-text-light);
+  --status-todo-foreground: var(--theme-status-todo-foreground-light);
+  --status-todo-text: var(--theme-status-todo-text-light);
 
   /* Theme color knobs (light-facing defaults + resolved) */
   --theme-accent-dark: #404040;
@@ -423,6 +434,12 @@
   --theme-primary-foreground-dark: #171717;
   --theme-primary-foreground-light: #fafafa;
   --theme-primary-light: #ea580c;
+  --theme-priority-high-dark: #dc2626;
+  --theme-priority-high-light: #dc2626;
+  --theme-priority-low-dark: #3b82f6;
+  --theme-priority-low-light: #3b82f6;
+  --theme-priority-medium-dark: #fb923c;
+  --theme-priority-medium-light: #fb923c;
   --theme-ring-dark: #737373;
   --theme-ring-light: #a3a3a3;
   --theme-secondary-dark: #262626;
@@ -445,6 +462,22 @@
   --theme-sidebar-primary-light: #171717;
   --theme-sidebar-ring-dark: #525252;
   --theme-sidebar-ring-light: #a3a3a3;
+  --theme-status-complete-foreground-dark: #16a34a;
+  --theme-status-complete-foreground-light: #dcfce7;
+  --theme-status-complete-text-dark: #f0fdf4;
+  --theme-status-complete-text-light: #166534;
+  --theme-status-incomplete-foreground-dark: #ef4444;
+  --theme-status-incomplete-foreground-light: #fee2e2;
+  --theme-status-incomplete-text-dark: #fef2f2;
+  --theme-status-incomplete-text-light: #dc2626;
+  --theme-status-inprogress-foreground-dark: #a78bfa;
+  --theme-status-inprogress-foreground-light: #ede9fe;
+  --theme-status-inprogress-text-dark: #f5f3ff;
+  --theme-status-inprogress-text-light: #4c1d95;
+  --theme-status-todo-foreground-dark: #fb923c;
+  --theme-status-todo-foreground-light: #ffedd5;
+  --theme-status-todo-text-dark: #fff7ed;
+  --theme-status-todo-text-light: #c2410c;
   --alpha-5: rgba(255, 255, 255, 0.95);
   --alpha-10: rgba(255, 255, 255, 0.9);
   --alpha-20: rgba(255, 255, 255, 0.8);
@@ -495,6 +528,9 @@
   --popover-foreground: var(--theme-popover-foreground-dark);
   --primary: var(--theme-primary-dark);
   --primary-foreground: var(--theme-primary-foreground-light);
+  --priority-high: var(--theme-priority-high-dark);
+  --priority-low: var(--theme-priority-low-dark);
+  --priority-medium: var(--theme-priority-medium-dark);
   --ring: var(--theme-ring-dark);
   --ring-offset: var(--theme-background-dark);
   --secondary: var(--theme-secondary-dark);
@@ -507,6 +543,14 @@
   --sidebar-primary: var(--theme-sidebar-primary-dark);
   --sidebar-primary-foreground: var(--theme-sidebar-primary-foreground-dark);
   --sidebar-ring: var(--theme-sidebar-ring-dark);
+  --status-complete-foreground: var(--theme-status-complete-foreground-dark);
+  --status-complete-text: var(--theme-status-complete-text-dark);
+  --status-incomplete-foreground: var(--theme-status-incomplete-foreground-dark);
+  --status-incomplete-text: var(--theme-status-incomplete-text-dark);
+  --status-inprogress-foreground: var(--theme-status-inprogress-foreground-dark);
+  --status-inprogress-text: var(--theme-status-inprogress-text-dark);
+  --status-todo-foreground: var(--theme-status-todo-foreground-dark);
+  --status-todo-text: var(--theme-status-todo-text-dark);
   --alpha-5: rgba(10, 10, 10, 0.95);
   --alpha-10: rgba(10, 10, 10, 0.9);
   --alpha-20: rgba(10, 10, 10, 0.8);

@@ -3482,8 +3482,7 @@
         "Light",
         "Dark"
       ],
-      "themeAlias": "colors/primary-foreground-light (Light + Dark; D014 — Mode Dark aliases light Theme knob)",
-      "notes": "Kit Mode Dark base/primary-foreground → primary-foreground-light, not primary-foreground-dark"
+      "themeAlias": "colors/primary-foreground-{light|dark}"
     },
     {
       "figma": "base/ring",
@@ -3739,6 +3738,149 @@
         "Light",
         "Dark"
       ]
+    },
+    {
+      "figma": "base/status-inprogress-foreground",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.status-inprogress-foreground",
+      "cssVar": "--status-inprogress-foreground",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/status-inprogress-foreground-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/status-inprogress-text",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.status-inprogress-text",
+      "cssVar": "--status-inprogress-text",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/status-inprogress-text-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/status-todo-foreground",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.status-todo-foreground",
+      "cssVar": "--status-todo-foreground",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/status-todo-foreground-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/status-todo-text",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.status-todo-text",
+      "cssVar": "--status-todo-text",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/status-todo-text-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/status-complete-foreground",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.status-complete-foreground",
+      "cssVar": "--status-complete-foreground",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/status-complete-foreground-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/status-complete-text",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.status-complete-text",
+      "cssVar": "--status-complete-text",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/status-complete-text-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/status-incomplete-foreground",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.status-incomplete-foreground",
+      "cssVar": "--status-incomplete-foreground",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/status-incomplete-foreground-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/status-incomplete-text",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.status-incomplete-text",
+      "cssVar": "--status-incomplete-text",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/status-incomplete-text-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/priority-high",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.priority-high",
+      "cssVar": "--priority-high",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/priority-high-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/priority-medium",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.priority-medium",
+      "cssVar": "--priority-medium",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/priority-medium-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
+    },
+    {
+      "figma": "base/priority-low",
+      "figmaCollection": "3. Mode",
+      "codePath": "semantic.color.{mode}.priority-low",
+      "cssVar": "--priority-low",
+      "tier": "semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ],
+      "themeAlias": "colors/priority-low-{light|dark}",
+      "note": "D015 \u2014 kit Mode status/priority (not in V2 raw export)"
     },
     {
       "figma": "custom/accent dark:calendar\\50",

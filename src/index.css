@@ -40,6 +40,18 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
+  --color-status-inprogress-foreground: var(--status-inprogress-foreground);
+  --color-status-inprogress-text: var(--status-inprogress-text);
+  --color-status-todo-foreground: var(--status-todo-foreground);
+  --color-status-todo-text: var(--status-todo-text);
+  --color-status-complete-foreground: var(--status-complete-foreground);
+  --color-status-complete-text: var(--status-complete-text);
+  --color-status-incomplete-foreground: var(--status-incomplete-foreground);
+  --color-status-incomplete-text: var(--status-incomplete-text);
+  --color-priority-high: var(--priority-high);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-low: var(--priority-low);
+
   --color-custom-outline: var(--custom-outline);
   --color-custom-outline-muted: var(--custom-outline-10-dark-20);
   --color-custom-destructive: var(--custom-destructive-dark-60);

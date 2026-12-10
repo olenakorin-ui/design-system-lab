@@ -1,6 +1,6 @@
 {
-  "version": "0.4.4",
-  "architecture": "TailwindCSS → Theme → Mode",
+  "version": "0.4.5",
+  "architecture": "TailwindCSS \u2192 Theme \u2192 Mode",
   "decisions": {
     "Decision1": "A",
     "Decision2": "B",
@@ -10,7 +10,8 @@
     "customKeys": "A",
     "brandTheme": "D012-orange-shadcn-kit",
     "sidebarAccent": "D013-orange-100",
-    "primaryForegroundDark": "D014-mode-dark-uses-light-knob"
+    "primaryForegroundDark": "D014-mode-dark-uses-light-knob",
+    "statusAndPriority": "D015-kit-status-and-priority"
   },
   "source": {
     "extractedAt": "2026-09-22T10:50:30.250Z",

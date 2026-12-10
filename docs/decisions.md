@@ -405,3 +405,28 @@ Mode is SoT for semantic surfaces/controls; Dark Mode already aliases the light 
 ### Revisit when
 The kit changes Mode `base/primary-foreground` Dark alias.
 
+---
+
+## D015 — Kit Mode status + priority tokens
+
+### Context
+The Actions data table uses Status badges and Priority icons. Live Theme/Mode re-read of the shadcn kit showed Theme `colors/status-*` and Mode `base/status-*` (Mode names typo `foregraund`) for In progress / To do / Complete / Incomplete (“Can't do”). Priority component fills bind Tailwind primitives directly (High `red/600`, Medium `orange/400`, Low `blue/500`) with no Theme/Mode priority variables and no light/dark split. Curated repo had neither set (D004 blocked inventing status until Mode existed).
+
+### Options considered
+- A — Import kit status Theme+Mode tokens; add Mode `priority-*` aliased to the exact Priority fill primitives for light and dark
+- B — Approximate with existing Badge / destructive only
+- C — Prototype-local primitives without promoting Mode semantics
+
+### Decision
+**A.** Import status Theme knobs and Mode semantics (normalize `foregraund` → `foreground` in curated names). Add Theme + Mode `priority-high|medium|low` for light and dark, each aliasing the kit Priority fill primitive (same value both modes). Hand-sync `src/styles/tokens.css` and register Tailwind `@theme` colors. Do not invent remaps beyond kit-backed values.
+
+### Reason
+Mode now includes status; D004 revisit condition is met. Priority fills are explicit Tailwind bindings in the kit Priority component—Mode tokens document those exact aliases without inventing hues.
+
+### Impact
+- Semantic CSS: `--status-*-foreground`, `--status-*-text`, `--priority-high|medium|low`
+- Lab-only invents (`success`/`warning`/`info`) remain excluded; kit status replaces that need for Actions
+
+### Revisit when
+Kit adds distinct dark Priority fills or renames status Mode paths.
+
