@@ -8,6 +8,7 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   type ColumnDef,
+  type RowSelectionState,
   type SortingState,
   useReactTable,
 } from '@tanstack/react-table'
@@ -67,6 +68,7 @@ import {
   ACTION_VIEW_LABEL,
   CURRENT_ASSIGNEE_ID,
   PRIORITY_SORT_ORDER,
+  type ActionAssignee,
   type ActionFilterField,
   type ActionPriority,
   type ActionRow,
@@ -74,6 +76,7 @@ import {
   type ActionStatus,
   type ActionViewMode,
 } from '../data/actions'
+import { ActionsBulkFooter } from './ActionsBulkFooter'
 import { ActionPriorityCell } from './ActionPriorityCell'
 import { ActionStatusBadge } from './ActionStatusBadge'
 
@@ -246,6 +249,7 @@ function ViewModeIcon({ mode }: { mode: ActionViewMode }) {
 }
 
 export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] }) {
+  const [rows, setRows] = React.useState<ActionRow[]>(data)
   const [sortField, setSortField] =
     React.useState<ActionSortField>('modifiedAt')
   const [sortDesc, setSortDesc] = React.useState(true)
@@ -253,7 +257,7 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
     { id: 'modifiedAt', desc: true },
   ])
   const [viewMode, setViewMode] = React.useState<ActionViewMode>('columns')
-  const [rowSelection, setRowSelection] = React.useState({})
+  const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({})
   const [globalFilter, setGlobalFilter] = React.useState('')
   const [hideCompleted, setHideCompleted] = React.useState(false)
   const [overdueOnly, setOverdueOnly] = React.useState(false)
@@ -263,11 +267,15 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
     [],
   )
 
-  const assignees = React.useMemo(() => {
-    const map = new Map<string, { id: string; name: string }>()
-    for (const row of data) map.set(row.assignee.id, row.assignee)
-    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
+  React.useEffect(() => {
+    setRows(data)
   }, [data])
+
+  const assignees = React.useMemo(() => {
+    const map = new Map<string, ActionAssignee>()
+    for (const row of rows) map.set(row.assignee.id, row.assignee)
+    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
+  }, [rows])
 
   const availableFilterFields = ACTION_FILTER_FIELDS.filter(
     (field) => !appliedFilters.some((f) => f.field === field),
@@ -301,7 +309,7 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
   }
 
   const filteredData = React.useMemo(() => {
-    return data.filter((row) => {
+    return rows.filter((row) => {
       if (hideCompleted && row.status === 'complete') return false
       if (overdueOnly && !row.dueOverdueLabel) return false
       if (assignedToMe && row.assignee.id !== CURRENT_ASSIGNEE_ID) return false
@@ -329,7 +337,7 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
       return true
     })
   }, [
-    data,
+    rows,
     hideCompleted,
     overdueOnly,
     assignedToMe,
@@ -352,6 +360,7 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
       globalFilter,
       pagination: { pageIndex: 0, pageSize },
     },
+    getRowId: (row) => row.id,
     onSortingChange: setSorting,
     onRowSelectionChange: setRowSelection,
     onGlobalFilterChange: setGlobalFilter,
@@ -372,13 +381,40 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
     enableRowSelection: true,
   })
 
+  const selectedIds = Object.keys(rowSelection).filter((id) => rowSelection[id])
+  const selectedCount = selectedIds.length
+
+  const clearSelection = () => setRowSelection({})
+
+  const bulkUpdateStatus = (status: ActionStatus) => {
+    const idSet = new Set(selectedIds)
+    setRows((prev) =>
+      prev.map((row) => (idSet.has(row.id) ? { ...row, status } : row)),
+    )
+    clearSelection()
+  }
+
+  const bulkAssignTo = (assignee: ActionAssignee) => {
+    const idSet = new Set(selectedIds)
+    setRows((prev) =>
+      prev.map((row) => (idSet.has(row.id) ? { ...row, assignee } : row)),
+    )
+    clearSelection()
+  }
+
+  const bulkDelete = () => {
+    const idSet = new Set(selectedIds)
+    setRows((prev) => prev.filter((row) => !idSet.has(row.id)))
+    clearSelection()
+  }
+
   const quickFilterCount =
     (overdueOnly ? 1 : 0) + (assignedToMe ? 1 : 0) + (hideCompleted ? 1 : 0)
   const valuedFilterCount = appliedFilters.filter((f) => f.values.length).length
   const activeFilterCount = quickFilterCount + valuedFilterCount
 
   return (
-    <div className="flex flex-col gap-0">
+    <div className="flex flex-col gap-0 pb-20">
       <div className="flex flex-col gap-3 border-b border-border py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full sm:max-w-[220px]">
@@ -724,6 +760,15 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
           </p>
         </div>
       )}
+
+      <ActionsBulkFooter
+        selectedCount={selectedCount}
+        assignees={assignees}
+        onClear={clearSelection}
+        onUpdateStatus={bulkUpdateStatus}
+        onAssignTo={bulkAssignTo}
+        onDelete={bulkDelete}
+      />
     </div>
   )
 }

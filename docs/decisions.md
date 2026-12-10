@@ -476,3 +476,14 @@ Avoid inventing layout/interaction not yet in Figma (AGENTS source-of-truth). Me
 ### Revisit when
 Board and Calendar frames are ready for implementation.
 
+## D018 — Bulk footer Download menu stubs
+
+### Context
+Actions bulk footer (kit) includes a Download control with chevron. Export formats are not designed yet.
+
+### Decision
+**A.** Keep disabled CSV / PDF menu stubs until export formats are specified in Figma.
+
+### Revisit when
+Download / export formats and destinations are designed.
+
