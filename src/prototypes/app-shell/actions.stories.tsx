@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Actions default list inside the prototype app shell — filters, Hide completed, TanStack data table with selection, sort, and column visibility.',
+          'Actions list inside the prototype app shell — filters, Hide completed, sort field menu, Columns/Board/Calendar view switch, TanStack table (focus-state menus from kit).',
       },
     },
   },

@@ -14,11 +14,50 @@ export type ActionRow = {
   priority: ActionPriority
   /** ISO datetime */
   dueAt: string
-  /** ISO datetime — used by “Modified date” sort */
+  /** ISO datetime — “Creation date” sort */
+  createdAt: string
+  /** ISO datetime — “Modified date” sort */
   modifiedAt: string
   assignee: ActionAssignee
   /** When set, due cell shows relative overdue copy in destructive color */
   dueOverdueLabel?: string
+}
+
+export type ActionSortField =
+  | 'modifiedAt'
+  | 'createdAt'
+  | 'dueAt'
+  | 'priority'
+
+export type ActionViewMode = 'columns' | 'board' | 'calendar'
+
+export const ACTION_SORT_LABEL: Record<ActionSortField, string> = {
+  modifiedAt: 'Modified date',
+  createdAt: 'Creation date',
+  dueAt: 'Due date',
+  priority: 'Priority',
+}
+
+export const ACTION_VIEW_LABEL: Record<ActionViewMode, string> = {
+  columns: 'Columns',
+  board: 'Board',
+  calendar: 'Calendar',
+}
+
+export const ACTION_FILTER_FIELDS = [
+  'Status',
+  'Assignee',
+  'Creator',
+  'Created',
+  'Updated',
+  'Priority',
+  'Due date',
+] as const
+
+export const PRIORITY_SORT_ORDER: Record<ActionPriority, number> = {
+  high: 0,
+  medium: 1,
+  low: 2,
 }
 
 /** Prototype “current user” for Assigned to me filter */
@@ -57,6 +96,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'in_progress',
     priority: 'low',
     dueAt: '2026-12-02T02:10:00',
+    createdAt: '2026-11-20T10:00:00',
     modifiedAt: '2026-12-09T14:20:00',
     assignee: assignees.lorri,
   },
@@ -66,6 +106,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'cant_do',
     priority: 'high',
     dueAt: '2026-12-08T00:00:00',
+    createdAt: '2026-11-18T09:00:00',
     modifiedAt: '2026-12-09T09:00:00',
     assignee: assignees.patricia,
     dueOverdueLabel: 'Due 2 days ago',
@@ -76,6 +117,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'in_progress',
     priority: 'medium',
     dueAt: '2026-11-16T00:00:00',
+    createdAt: '2026-11-01T12:00:00',
     modifiedAt: '2026-12-08T11:15:00',
     assignee: assignees.judith,
   },
@@ -85,6 +127,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'complete',
     priority: 'low',
     dueAt: '2026-11-11T09:35:00',
+    createdAt: '2026-10-28T08:00:00',
     modifiedAt: '2026-11-12T08:00:00',
     assignee: assignees.bradley,
   },
@@ -94,6 +137,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'complete',
     priority: 'low',
     dueAt: '2026-11-12T19:37:00',
+    createdAt: '2026-11-05T15:00:00',
     modifiedAt: '2026-11-13T10:30:00',
     assignee: assignees.autumn,
   },
@@ -103,6 +147,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'todo',
     priority: 'medium',
     dueAt: '2026-12-03T09:28:00',
+    createdAt: '2026-11-22T11:00:00',
     modifiedAt: '2026-12-07T16:45:00',
     assignee: assignees.ricky,
   },
@@ -112,6 +157,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'todo',
     priority: 'high',
     dueAt: '2026-11-24T03:21:00',
+    createdAt: '2026-11-10T09:30:00',
     modifiedAt: '2026-12-06T12:00:00',
     assignee: assignees.dennis,
   },
@@ -121,6 +167,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'complete',
     priority: 'low',
     dueAt: '2026-11-11T07:45:00',
+    createdAt: '2026-10-30T14:00:00',
     modifiedAt: '2026-11-11T18:20:00',
     assignee: assignees.kathy,
   },
@@ -130,6 +177,7 @@ export const ACTION_ROWS: ActionRow[] = [
     status: 'cant_do',
     priority: 'low',
     dueAt: '2026-11-13T03:39:00',
+    createdAt: '2026-11-02T16:00:00',
     modifiedAt: '2026-11-14T09:10:00',
     assignee: assignees.kurt,
   },

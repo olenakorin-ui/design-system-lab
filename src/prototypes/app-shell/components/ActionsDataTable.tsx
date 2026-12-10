@@ -9,14 +9,16 @@ import {
   getSortedRowModel,
   type ColumnDef,
   type SortingState,
-  type VisibilityState,
   useReactTable,
 } from '@tanstack/react-table'
 import {
   ArrowDownUp,
   CalendarClock,
+  CalendarDays,
+  ChevronDown,
   Columns2,
   Ellipsis,
+  Kanban,
   Plus,
   Search,
   UserRoundCheck,
@@ -28,10 +30,8 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
@@ -55,9 +55,15 @@ import {
 import { cn } from '@/lib/utils'
 
 import {
+  ACTION_FILTER_FIELDS,
   ACTION_ROWS,
+  ACTION_SORT_LABEL,
+  ACTION_VIEW_LABEL,
   CURRENT_ASSIGNEE_ID,
+  PRIORITY_SORT_ORDER,
   type ActionRow,
+  type ActionSortField,
+  type ActionViewMode,
 } from '../data/actions'
 import { ActionPriorityCell } from './ActionPriorityCell'
 import { ActionStatusBadge } from './ActionStatusBadge'
@@ -123,6 +129,9 @@ const columns: ColumnDef<ActionRow>[] = [
   {
     accessorKey: 'priority',
     header: 'Priority',
+    sortingFn: (a, b) =>
+      PRIORITY_SORT_ORDER[a.original.priority] -
+      PRIORITY_SORT_ORDER[b.original.priority],
     cell: ({ row }) => <ActionPriorityCell priority={row.original.priority} />,
   },
   {
@@ -186,14 +195,33 @@ const columns: ColumnDef<ActionRow>[] = [
     ),
     enableSorting: false,
   },
+  {
+    accessorKey: 'modifiedAt',
+    id: 'modifiedAt',
+    header: 'Modified',
+    enableHiding: false,
+  },
+  {
+    accessorKey: 'createdAt',
+    id: 'createdAt',
+    header: 'Created',
+    enableHiding: false,
+  },
 ]
 
+function ViewModeIcon({ mode }: { mode: ActionViewMode }) {
+  if (mode === 'board') return <Kanban />
+  if (mode === 'calendar') return <CalendarDays />
+  return <Columns2 />
+}
+
 export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] }) {
+  const [sortField, setSortField] =
+    React.useState<ActionSortField>('modifiedAt')
   const [sorting, setSorting] = React.useState<SortingState>([
     { id: 'modifiedAt', desc: true },
   ])
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({})
+  const [viewMode, setViewMode] = React.useState<ActionViewMode>('columns')
   const [rowSelection, setRowSelection] = React.useState({})
   const [globalFilter, setGlobalFilter] = React.useState('')
   const [hideCompleted, setHideCompleted] = React.useState(false)
@@ -210,36 +238,22 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
     })
   }, [data, hideCompleted, overdueOnly, assignedToMe])
 
-  const tableColumns = React.useMemo<ColumnDef<ActionRow>[]>(
-    () => [
-      ...columns,
-      {
-        accessorKey: 'modifiedAt',
-        id: 'modifiedAt',
-        header: 'Modified',
-        enableHiding: false,
-      },
-    ],
-    [],
-  )
+  const onSortFieldChange = (field: ActionSortField) => {
+    setSortField(field)
+    setSorting([{ id: field === 'dueAt' ? 'due' : field, desc: true }])
+  }
 
   const table = useReactTable({
     data: filteredData,
-    columns: tableColumns,
+    columns,
     state: {
       sorting,
-      columnVisibility: { ...columnVisibility, modifiedAt: false },
+      columnVisibility: { modifiedAt: false, createdAt: false },
       rowSelection,
       globalFilter,
       pagination: { pageIndex: 0, pageSize },
     },
     onSortingChange: setSorting,
-    onColumnVisibilityChange: (updater) => {
-      setColumnVisibility((prev) => {
-        const next = typeof updater === 'function' ? updater(prev) : updater
-        return { ...next, modifiedAt: false }
-      })
-    },
     onRowSelectionChange: setRowSelection,
     onGlobalFilterChange: setGlobalFilter,
     getCoreRowModel: getCoreRowModel(),
@@ -258,14 +272,6 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
     },
     enableRowSelection: true,
   })
-
-  const sortByModified = () => {
-    setSorting((prev) => {
-      const cur = prev.find((s) => s.id === 'modifiedAt')
-      if (!cur) return [{ id: 'modifiedAt', desc: true }]
-      return [{ id: 'modifiedAt', desc: !cur.desc }]
-    })
-  }
 
   return (
     <div className="flex flex-col gap-0">
@@ -307,12 +313,10 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
                 Add filter
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-48">
-              <DropdownMenuLabel>Filters</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem disabled>Status</DropdownMenuItem>
-              <DropdownMenuItem disabled>Priority</DropdownMenuItem>
-              <DropdownMenuItem disabled>Assignee</DropdownMenuItem>
+            <DropdownMenuContent align="start" className="w-[150px]">
+              {ACTION_FILTER_FIELDS.map((field) => (
+                <DropdownMenuItem key={field}>{field}</DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
@@ -345,102 +349,128 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="10">10</SelectItem>
               <SelectItem value="25">25</SelectItem>
               <SelectItem value="50">50</SelectItem>
+              <SelectItem value="100">100</SelectItem>
             </SelectContent>
           </Select>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="outline" size="sm" onClick={sortByModified}>
-            <ArrowDownUp />
-            Modified date
-          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button type="button" variant="outline" size="sm">
-                <Columns2 />
-                Columns
+                <ArrowDownUp />
+                {ACTION_SORT_LABEL[sortField]}
+                <ChevronDown />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-44">
-              <DropdownMenuLabel>Toggle columns</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              {table
-                .getAllColumns()
-                .filter((column) => column.getCanHide())
-                .map((column) => (
-                  <DropdownMenuCheckboxItem
-                    key={column.id}
-                    className="capitalize"
-                    checked={column.getIsVisible()}
-                    onCheckedChange={(value) => column.toggleVisibility(!!value)}
+            <DropdownMenuContent align="end" className="w-[150px]">
+              {(Object.keys(ACTION_SORT_LABEL) as ActionSortField[]).map(
+                (field) => (
+                  <DropdownMenuItem
+                    key={field}
+                    className={cn(sortField === field && 'bg-accent')}
+                    onSelect={() => onSortFieldChange(field)}
                   >
-                    {column.id === 'action'
-                      ? 'Action'
-                      : column.id === 'due'
-                        ? 'Due date'
-                        : column.id === 'assignee'
-                          ? 'Assign to'
-                          : column.id}
-                  </DropdownMenuCheckboxItem>
-                ))}
+                    {ACTION_SORT_LABEL[field]}
+                  </DropdownMenuItem>
+                ),
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button type="button" variant="outline" size="sm">
+                <ViewModeIcon mode={viewMode} />
+                {ACTION_VIEW_LABEL[viewMode]}
+                <ChevronDown />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-[121px]">
+              {(Object.keys(ACTION_VIEW_LABEL) as ActionViewMode[]).map(
+                (mode) => (
+                  <DropdownMenuItem
+                    key={mode}
+                    className={cn(viewMode === mode && 'bg-accent')}
+                    onSelect={() => setViewMode(mode)}
+                  >
+                    {ACTION_VIEW_LABEL[mode]}
+                  </DropdownMenuItem>
+                ),
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-md border border-border">
-        <Table>
-          <TableHeader>
-            {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
-                  <TableHead
-                    key={header.id}
-                    className={cn(
-                      header.column.id === 'select' && 'w-10',
-                      header.column.id === 'actions' && 'w-12',
-                    )}
-                  >
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
-                  </TableHead>
-                ))}
-              </TableRow>
-            ))}
-          </TableHeader>
-          <TableBody>
-            {table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
-                <TableRow
-                  key={row.id}
-                  data-state={row.getIsSelected() && 'selected'}
-                >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </TableCell>
+      {viewMode === 'columns' ? (
+        <div className="overflow-hidden rounded-md border border-border">
+          <Table>
+            <TableHeader>
+              {table.getHeaderGroups().map((headerGroup) => (
+                <TableRow key={headerGroup.id}>
+                  {headerGroup.headers.map((header) => (
+                    <TableHead
+                      key={header.id}
+                      className={cn(
+                        header.column.id === 'select' && 'w-10',
+                        header.column.id === 'actions' && 'w-12',
+                      )}
+                    >
+                      {header.isPlaceholder
+                        ? null
+                        : flexRender(
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
+                    </TableHead>
                   ))}
                 </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell
-                  colSpan={table.getVisibleLeafColumns().length}
-                  className="h-24 text-center text-muted-foreground"
-                >
-                  No actions match these filters.
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </div>
+              ))}
+            </TableHeader>
+            <TableBody>
+              {table.getRowModel().rows.length ? (
+                table.getRowModel().rows.map((row) => (
+                  <TableRow
+                    key={row.id}
+                    data-state={row.getIsSelected() && 'selected'}
+                  >
+                    {row.getVisibleCells().map((cell) => (
+                      <TableCell key={cell.id}>
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell
+                    colSpan={table.getVisibleLeafColumns().length}
+                    className="h-24 text-center text-muted-foreground"
+                  >
+                    No actions match these filters.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </div>
+      ) : (
+        <div
+          className="flex min-h-[320px] flex-col items-center justify-center gap-1 rounded-md border border-border px-6 text-center"
+          role="status"
+        >
+          <p className="text-sm font-medium text-foreground">
+            {ACTION_VIEW_LABEL[viewMode]}
+          </p>
+          <p className="text-sm text-muted-foreground">
+            View layout pending design frames (D017).
+          </p>
+        </div>
+      )}
     </div>
   )
 }

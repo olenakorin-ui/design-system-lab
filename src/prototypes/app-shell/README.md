@@ -3,9 +3,10 @@
 Shell for **the prototype app** from the shadcn kit Master page (desktop + mobile).
 
 - Sidebar (`md+`, `collapsible="icon"` rail) / Sheet (`<md`)
-- Top bar; default route **Actions** is a TanStack data table (filters, Hide completed, column visibility)
+- Top bar; default route **Actions** is a TanStack data table (filters, Hide completed, sort menu, Columns/Board/Calendar view switch)
+- Board/Calendar: menu + empty placeholder until kit frames exist (D017 — Kanban by status / calendar by due date)
 - Other nav routes: placeholder pages
 - Brand label in UI: **Prototype** (no client/file names)
-- Status / priority colors: Mode tokens from D015 (kit-backed)
+- Status / priority colors: Mode tokens from D015/D016 (kit-backed)
 
 Routes live under `/prototypes/app/*`.

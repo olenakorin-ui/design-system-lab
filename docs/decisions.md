@@ -453,3 +453,26 @@ Matches what the kit paints on the Actions table without inventing hues; preserv
 ### Revisit when
 Kit adds dedicated Mode `priority-*` variables or changes chart-2 / destructive aliases.
 
+## D017 — Actions Board / Calendar views wait on Figma
+
+### Context
+Actions focused menus include view switch **Columns / Board / Calendar**. Product intent: Board = Kanban with status columns; Calendar = actions placed by due date. Full Board/Calendar frames are still in progress on the design side.
+
+### Options considered
+- A — Ship placeholder empty states until frames exist
+- B — Invent Kanban/Calendar UI in code ahead of Figma
+- C — Hide Board/Calendar menu items until designed
+
+### Decision
+**A + product note.** Keep the view switcher and Columns table. Board/Calendar stay minimal placeholders. Do not implement Kanban or calendar layouts until kit frames land. Intended behavior when designed: Board columns = action statuses; Calendar items scheduled from due date.
+
+### Reason
+Avoid inventing layout/interaction not yet in Figma (AGENTS source-of-truth). Menu parity from the focused frame remains.
+
+### Impact
+- Prototype: `ActionViewMode` menu; non-Columns → placeholder only
+- Implementation of Board/Calendar blocked on new Figma frames
+
+### Revisit when
+Board and Calendar frames are ready for implementation.
+
