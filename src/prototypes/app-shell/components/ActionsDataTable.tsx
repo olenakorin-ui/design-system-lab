@@ -12,16 +12,17 @@ import {
   useReactTable,
 } from '@tanstack/react-table'
 import {
-  ArrowDownUp,
+  ArrowDownWideNarrow,
   CalendarClock,
   CalendarDays,
   ChevronDown,
-  Columns2,
+  Columns3,
   Ellipsis,
   Kanban,
   Plus,
   Search,
   UserRoundCheck,
+  X,
 } from 'lucide-react'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -30,8 +31,10 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
@@ -56,17 +59,31 @@ import { cn } from '@/lib/utils'
 
 import {
   ACTION_FILTER_FIELDS,
+  ACTION_FILTER_FIELDS_WITH_VALUES,
+  ACTION_PRIORITY_LABEL,
   ACTION_ROWS,
   ACTION_SORT_LABEL,
+  ACTION_STATUS_LABEL,
   ACTION_VIEW_LABEL,
   CURRENT_ASSIGNEE_ID,
   PRIORITY_SORT_ORDER,
+  type ActionFilterField,
+  type ActionPriority,
   type ActionRow,
   type ActionSortField,
+  type ActionStatus,
   type ActionViewMode,
 } from '../data/actions'
 import { ActionPriorityCell } from './ActionPriorityCell'
 import { ActionStatusBadge } from './ActionStatusBadge'
+
+type AppliedFilter = {
+  field: ActionFilterField
+  /** Empty = chip shown, no row constraint yet */
+  values: string[]
+}
+
+const VALUE_FILTER_FIELDS = new Set<string>(ACTION_FILTER_FIELDS_WITH_VALUES)
 
 /** Kit copy shape: "Dec 2, 2026 2:10 am" (no comma before time; lowercase am/pm). */
 function formatDueDate(iso: string) {
@@ -84,6 +101,21 @@ function formatDueDate(iso: string) {
     })
     .toLowerCase()
   return `${date} ${time}`
+}
+
+function chipSummary(filter: AppliedFilter, assignees: { id: string; name: string }[]) {
+  if (!filter.values.length) return filter.field
+  const labels = filter.values.map((v) => {
+    if (filter.field === 'Status')
+      return ACTION_STATUS_LABEL[v as ActionStatus] ?? v
+    if (filter.field === 'Priority')
+      return ACTION_PRIORITY_LABEL[v as ActionPriority] ?? v
+    if (filter.field === 'Assignee')
+      return assignees.find((a) => a.id === v)?.name ?? v
+    return v
+  })
+  if (labels.length === 1) return `${filter.field}: ${labels[0]}`
+  return `${filter.field}: ${labels.length}`
 }
 
 const columns: ColumnDef<ActionRow>[] = [
@@ -123,8 +155,6 @@ const columns: ColumnDef<ActionRow>[] = [
     accessorKey: 'status',
     header: 'Status',
     cell: ({ row }) => <ActionStatusBadge status={row.original.status} />,
-    filterFn: (row, _id, value: string[]) =>
-      !value?.length || value.includes(row.original.status),
   },
   {
     accessorKey: 'priority',
@@ -212,12 +242,13 @@ const columns: ColumnDef<ActionRow>[] = [
 function ViewModeIcon({ mode }: { mode: ActionViewMode }) {
   if (mode === 'board') return <Kanban />
   if (mode === 'calendar') return <CalendarDays />
-  return <Columns2 />
+  return <Columns3 />
 }
 
 export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] }) {
   const [sortField, setSortField] =
     React.useState<ActionSortField>('modifiedAt')
+  const [sortDesc, setSortDesc] = React.useState(true)
   const [sorting, setSorting] = React.useState<SortingState>([
     { id: 'modifiedAt', desc: true },
   ])
@@ -228,19 +259,87 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
   const [overdueOnly, setOverdueOnly] = React.useState(false)
   const [assignedToMe, setAssignedToMe] = React.useState(false)
   const [pageSize, setPageSize] = React.useState(25)
+  const [appliedFilters, setAppliedFilters] = React.useState<AppliedFilter[]>(
+    [],
+  )
+
+  const assignees = React.useMemo(() => {
+    const map = new Map<string, { id: string; name: string }>()
+    for (const row of data) map.set(row.assignee.id, row.assignee)
+    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
+  }, [data])
+
+  const availableFilterFields = ACTION_FILTER_FIELDS.filter(
+    (field) => !appliedFilters.some((f) => f.field === field),
+  )
+
+  const addFilterField = (field: ActionFilterField) => {
+    setAppliedFilters((prev) =>
+      prev.some((f) => f.field === field)
+        ? prev
+        : [...prev, { field, values: [] }],
+    )
+  }
+
+  const removeFilterField = (field: ActionFilterField) => {
+    setAppliedFilters((prev) => prev.filter((f) => f.field !== field))
+  }
+
+  const toggleFilterValue = (field: ActionFilterField, value: string) => {
+    setAppliedFilters((prev) =>
+      prev.map((f) => {
+        if (f.field !== field) return f
+        const has = f.values.includes(value)
+        return {
+          ...f,
+          values: has
+            ? f.values.filter((v) => v !== value)
+            : [...f.values, value],
+        }
+      }),
+    )
+  }
 
   const filteredData = React.useMemo(() => {
     return data.filter((row) => {
       if (hideCompleted && row.status === 'complete') return false
       if (overdueOnly && !row.dueOverdueLabel) return false
       if (assignedToMe && row.assignee.id !== CURRENT_ASSIGNEE_ID) return false
+
+      for (const filter of appliedFilters) {
+        if (!VALUE_FILTER_FIELDS.has(filter.field) || !filter.values.length) {
+          continue
+        }
+        if (filter.field === 'Status' && !filter.values.includes(row.status)) {
+          return false
+        }
+        if (
+          filter.field === 'Priority' &&
+          !filter.values.includes(row.priority)
+        ) {
+          return false
+        }
+        if (
+          filter.field === 'Assignee' &&
+          !filter.values.includes(row.assignee.id)
+        ) {
+          return false
+        }
+      }
       return true
     })
-  }, [data, hideCompleted, overdueOnly, assignedToMe])
+  }, [
+    data,
+    hideCompleted,
+    overdueOnly,
+    assignedToMe,
+    appliedFilters,
+  ])
 
-  const onSortFieldChange = (field: ActionSortField) => {
+  const applySort = (field: ActionSortField, desc: boolean) => {
     setSortField(field)
-    setSorting([{ id: field === 'dueAt' ? 'due' : field, desc: true }])
+    setSortDesc(desc)
+    setSorting([{ id: field === 'dueAt' ? 'due' : field, desc }])
   }
 
   const table = useReactTable({
@@ -273,6 +372,11 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
     enableRowSelection: true,
   })
 
+  const quickFilterCount =
+    (overdueOnly ? 1 : 0) + (assignedToMe ? 1 : 0) + (hideCompleted ? 1 : 0)
+  const valuedFilterCount = appliedFilters.filter((f) => f.values.length).length
+  const activeFilterCount = quickFilterCount + valuedFilterCount
+
   return (
     <div className="flex flex-col gap-0">
       <div className="flex flex-col gap-3 border-b border-border py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
@@ -293,6 +397,7 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
             variant={overdueOnly ? 'secondary' : 'outline'}
             className="justify-start"
             onClick={() => setOverdueOnly((v) => !v)}
+            aria-pressed={overdueOnly}
           >
             <CalendarClock />
             Overdue
@@ -302,33 +407,166 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
             variant={assignedToMe ? 'secondary' : 'outline'}
             className="justify-start"
             onClick={() => setAssignedToMe((v) => !v)}
+            aria-pressed={assignedToMe}
           >
             <UserRoundCheck />
             Assigned to me
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" variant="ghost" className="text-muted-foreground">
+              <Button
+                type="button"
+                variant="ghost"
+                className="text-muted-foreground"
+                aria-label={
+                  activeFilterCount
+                    ? `Add filter, ${activeFilterCount} active`
+                    : 'Add filter'
+                }
+              >
                 <Plus />
                 Add filter
+                {activeFilterCount > 0 ? (
+                  <Badge
+                    variant="secondary"
+                    className="ml-0.5 h-5 min-w-5 px-1.5 font-medium tabular-nums"
+                  >
+                    {activeFilterCount}
+                  </Badge>
+                ) : null}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-[150px]">
-              {ACTION_FILTER_FIELDS.map((field) => (
-                <DropdownMenuItem key={field}>{field}</DropdownMenuItem>
-              ))}
+              {availableFilterFields.length ? (
+                availableFilterFields.map((field) => (
+                  <DropdownMenuItem
+                    key={field}
+                    onSelect={() => addFilterField(field)}
+                  >
+                    {field}
+                  </DropdownMenuItem>
+                ))
+              ) : (
+                <DropdownMenuItem disabled>All filters added</DropdownMenuItem>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
         <label className="flex items-center gap-3 text-sm text-foreground">
+          <span>Hide completed</span>
           <Switch
             checked={hideCompleted}
             onCheckedChange={setHideCompleted}
             aria-label="Hide completed"
           />
-          Hide completed
         </label>
       </div>
+
+      {appliedFilters.length > 0 ? (
+        <div
+          className="flex flex-wrap items-center gap-2 border-b border-border py-2"
+          aria-label="Applied filters"
+        >
+          {appliedFilters.map((filter) => {
+            const hasValues = VALUE_FILTER_FIELDS.has(filter.field)
+            return (
+              <div key={filter.field} className="flex items-center gap-0.5">
+                {hasValues ? (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-7 gap-1 rounded-md px-2 text-xs font-medium"
+                      >
+                        {chipSummary(filter, assignees)}
+                        <ChevronDown className="size-3.5 opacity-60" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="start" className="w-48">
+                      <DropdownMenuLabel>{filter.field}</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      {filter.field === 'Status'
+                        ? (
+                            Object.keys(ACTION_STATUS_LABEL) as ActionStatus[]
+                          ).map((status) => (
+                            <DropdownMenuCheckboxItem
+                              key={status}
+                              checked={filter.values.includes(status)}
+                              onCheckedChange={() =>
+                                toggleFilterValue(filter.field, status)
+                              }
+                              onSelect={(e) => e.preventDefault()}
+                            >
+                              {ACTION_STATUS_LABEL[status]}
+                            </DropdownMenuCheckboxItem>
+                          ))
+                        : null}
+                      {filter.field === 'Priority'
+                        ? (
+                            Object.keys(
+                              ACTION_PRIORITY_LABEL,
+                            ) as ActionPriority[]
+                          ).map((priority) => (
+                            <DropdownMenuCheckboxItem
+                              key={priority}
+                              checked={filter.values.includes(priority)}
+                              onCheckedChange={() =>
+                                toggleFilterValue(filter.field, priority)
+                              }
+                              onSelect={(e) => e.preventDefault()}
+                            >
+                              {ACTION_PRIORITY_LABEL[priority]}
+                            </DropdownMenuCheckboxItem>
+                          ))
+                        : null}
+                      {filter.field === 'Assignee'
+                        ? assignees.map((person) => (
+                            <DropdownMenuCheckboxItem
+                              key={person.id}
+                              checked={filter.values.includes(person.id)}
+                              onCheckedChange={() =>
+                                toggleFilterValue(filter.field, person.id)
+                              }
+                              onSelect={(e) => e.preventDefault()}
+                            >
+                              {person.name}
+                            </DropdownMenuCheckboxItem>
+                          ))
+                        : null}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                ) : (
+                  <Badge variant="outline" className="h-7 gap-1 font-medium">
+                    {filter.field}
+                    <span className="text-muted-foreground">· pending</span>
+                  </Badge>
+                )}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="size-7 text-muted-foreground"
+                  aria-label={`Remove ${filter.field} filter`}
+                  onClick={() => removeFilterField(filter.field)}
+                >
+                  <X className="size-3.5" />
+                </Button>
+              </div>
+            )
+          })}
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="h-7 text-muted-foreground"
+            onClick={() => setAppliedFilters([])}
+          >
+            Clear filters
+          </Button>
+        </div>
+      ) : null}
 
       <div className="flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2">
@@ -355,32 +593,47 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
             </SelectContent>
           </Select>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center gap-0">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button type="button" variant="outline" className="rounded-r-none border-r-0">
+                  {ACTION_SORT_LABEL[sortField]}
+                  <ChevronDown />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-[150px]">
+                {(Object.keys(ACTION_SORT_LABEL) as ActionSortField[]).map(
+                  (field) => (
+                    <DropdownMenuItem
+                      key={field}
+                      className={cn(sortField === field && 'bg-accent')}
+                      onSelect={() => applySort(field, sortDesc)}
+                    >
+                      {ACTION_SORT_LABEL[field]}
+                    </DropdownMenuItem>
+                  ),
+                )}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              className="rounded-l-none"
+              aria-label={
+                sortDesc ? 'Sort descending, click for ascending' : 'Sort ascending, click for descending'
+              }
+              onClick={() => applySort(sortField, !sortDesc)}
+            >
+              <ArrowDownWideNarrow
+                className={cn('size-4', !sortDesc && 'rotate-180')}
+              />
+            </Button>
+          </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" variant="outline" size="sm">
-                <ArrowDownUp />
-                {ACTION_SORT_LABEL[sortField]}
-                <ChevronDown />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-[150px]">
-              {(Object.keys(ACTION_SORT_LABEL) as ActionSortField[]).map(
-                (field) => (
-                  <DropdownMenuItem
-                    key={field}
-                    className={cn(sortField === field && 'bg-accent')}
-                    onSelect={() => onSortFieldChange(field)}
-                  >
-                    {ACTION_SORT_LABEL[field]}
-                  </DropdownMenuItem>
-                ),
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button type="button" variant="outline" size="sm">
+              <Button type="button" variant="outline">
                 <ViewModeIcon mode={viewMode} />
                 {ACTION_VIEW_LABEL[viewMode]}
                 <ChevronDown />

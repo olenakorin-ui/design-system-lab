@@ -54,6 +54,15 @@ export const ACTION_FILTER_FIELDS = [
   'Due date',
 ] as const
 
+export type ActionFilterField = (typeof ACTION_FILTER_FIELDS)[number]
+
+/** Fields with value pickers backed by mock row data (prototype). */
+export const ACTION_FILTER_FIELDS_WITH_VALUES = [
+  'Status',
+  'Assignee',
+  'Priority',
+] as const satisfies readonly ActionFilterField[]
+
 export const PRIORITY_SORT_ORDER: Record<ActionPriority, number> = {
   high: 0,
   medium: 1,
