@@ -7,7 +7,6 @@ import {
   Paperclip,
   Repeat,
   SendHorizontal,
-  Sparkles,
   User,
 } from 'lucide-react'
 
@@ -49,6 +48,7 @@ import {
 } from '../data/actions'
 import { ActionDueDatePicker } from './ActionDueDatePicker'
 import { ActionPriorityCell } from './ActionPriorityCell'
+import { AiAssistantIcon } from './AiAssistantIcon'
 
 const statusTone: Record<ActionStatus, string> = {
   in_progress:
@@ -267,8 +267,8 @@ export function ActionDetailsSheet({
                     )}
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button type="button" variant="outline" size="sm">
-                  <Sparkles />
+                <Button type="button" variant="outline" size="sm" className="group">
+                  <AiAssistantIcon />
                   Analyze with AI
                 </Button>
               </div>

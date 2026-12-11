@@ -99,3 +99,94 @@
     min-height: 100vh;
   }
 }
+
+/* Figma AI assistant icon — cycling warm gradient; faster on group hover/focus. */
+@keyframes ai-assistant-grad-a {
+  0%,
+  100% {
+    stop-color: #fde047;
+  }
+  33% {
+    stop-color: #fdba74;
+  }
+  66% {
+    stop-color: #fb923c;
+  }
+}
+
+@keyframes ai-assistant-grad-b {
+  0%,
+  100% {
+    stop-color: #fdba74;
+  }
+  33% {
+    stop-color: #ea580c;
+  }
+  66% {
+    stop-color: #fde047;
+  }
+}
+
+@keyframes ai-assistant-grad-c {
+  0%,
+  100% {
+    stop-color: #ea580c;
+  }
+  33% {
+    stop-color: #fde047;
+  }
+  66% {
+    stop-color: #fdba74;
+  }
+}
+
+@keyframes ai-assistant-grad-shift {
+  0% {
+    gradientTransform: rotate(0deg);
+  }
+  100% {
+    gradientTransform: rotate(360deg);
+  }
+}
+
+@layer utilities {
+  .ai-assistant-icon__stop-a {
+    animation: ai-assistant-grad-a 4s ease-in-out infinite;
+  }
+
+  .ai-assistant-icon__stop-b {
+    animation: ai-assistant-grad-b 4s ease-in-out infinite;
+  }
+
+  .ai-assistant-icon__stop-c {
+    animation: ai-assistant-grad-c 4s ease-in-out infinite;
+  }
+
+  .ai-assistant-icon__grad {
+    animation: ai-assistant-grad-shift 8s linear infinite;
+    transform-origin: 8px 8px;
+  }
+
+  .group:hover .ai-assistant-icon__stop-a,
+  .group:focus-visible .ai-assistant-icon__stop-a,
+  .group:hover .ai-assistant-icon__stop-b,
+  .group:focus-visible .ai-assistant-icon__stop-b,
+  .group:hover .ai-assistant-icon__stop-c,
+  .group:focus-visible .ai-assistant-icon__stop-c {
+    animation-duration: 1.4s;
+  }
+
+  .group:hover .ai-assistant-icon__grad,
+  .group:focus-visible .ai-assistant-icon__grad {
+    animation-duration: 2.5s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ai-assistant-icon__stop-a,
+    .ai-assistant-icon__stop-b,
+    .ai-assistant-icon__stop-c,
+    .ai-assistant-icon__grad {
+      animation: none;
+    }
+  }
+}
