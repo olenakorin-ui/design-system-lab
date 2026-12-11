@@ -18,7 +18,6 @@ import {
   CalendarDays,
   ChevronDown,
   Columns3,
-  Ellipsis,
   Kanban,
   Plus,
   Search,
@@ -56,6 +55,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+import { toast } from 'sonner'
+
 import { cn } from '@/lib/utils'
 
 import {
@@ -76,6 +77,8 @@ import {
   type ActionStatus,
   type ActionViewMode,
 } from '../data/actions'
+import { ActionCreateSheet } from './ActionCreateSheet'
+import { ActionDetailsSheet } from './ActionDetailsSheet'
 import { ActionsBulkFooter } from './ActionsBulkFooter'
 import { ActionPriorityCell } from './ActionPriorityCell'
 import { ActionStatusBadge } from './ActionStatusBadge'
@@ -202,33 +205,6 @@ const columns: ColumnDef<ActionRow>[] = [
     ),
   },
   {
-    id: 'actions',
-    enableHiding: false,
-    header: () => <span className="sr-only">Row actions</span>,
-    cell: ({ row }) => (
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            className="size-8"
-            aria-label={`Actions for ${row.original.title}`}
-          >
-            <Ellipsis className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-40">
-          <DropdownMenuItem>View</DropdownMenuItem>
-          <DropdownMenuItem>Edit</DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    ),
-    enableSorting: false,
-  },
-  {
     accessorKey: 'modifiedAt',
     id: 'modifiedAt',
     header: 'Modified',
@@ -248,7 +224,15 @@ function ViewModeIcon({ mode }: { mode: ActionViewMode }) {
   return <Columns3 />
 }
 
-export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] }) {
+export function ActionsDataTable({
+  data = ACTION_ROWS,
+  createOpen: createOpenProp,
+  onCreateOpenChange,
+}: {
+  data?: ActionRow[]
+  createOpen?: boolean
+  onCreateOpenChange?: (open: boolean) => void
+}) {
   const [rows, setRows] = React.useState<ActionRow[]>(data)
   const [sortField, setSortField] =
     React.useState<ActionSortField>('modifiedAt')
@@ -266,10 +250,38 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
   const [appliedFilters, setAppliedFilters] = React.useState<AppliedFilter[]>(
     [],
   )
+  const [detailsOpen, setDetailsOpen] = React.useState(false)
+  const [activeActionId, setActiveActionId] = React.useState<string | null>(
+    null,
+  )
+  const [createOpenInternal, setCreateOpenInternal] = React.useState(false)
+
+  const createOpen = createOpenProp ?? createOpenInternal
+  const setCreateOpen = onCreateOpenChange ?? setCreateOpenInternal
 
   React.useEffect(() => {
     setRows(data)
   }, [data])
+
+  const activeAction =
+    rows.find((row) => row.id === activeActionId) ?? null
+
+  const nextActionId = React.useMemo(() => {
+    const nums = rows
+      .map((r) => Number.parseInt(r.id.replace(/\D/g, ''), 10))
+      .filter((n) => !Number.isNaN(n))
+    const max = nums.length ? Math.max(...nums) : 166
+    return `AC-${max + 1}`
+  }, [rows])
+
+  const openDetails = (row: ActionRow) => {
+    setActiveActionId(row.id)
+    setDetailsOpen(true)
+  }
+
+  const updateAction = (next: ActionRow) => {
+    setRows((prev) => prev.map((row) => (row.id === next.id ? next : row)))
+  }
 
   const assignees = React.useMemo(() => {
     const map = new Map<string, ActionAssignee>()
@@ -701,10 +713,7 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
                   {headerGroup.headers.map((header) => (
                     <TableHead
                       key={header.id}
-                      className={cn(
-                        header.column.id === 'select' && 'w-10',
-                        header.column.id === 'actions' && 'w-12',
-                      )}
+                      className={cn(header.column.id === 'select' && 'w-10')}
                     >
                       {header.isPlaceholder
                         ? null
@@ -723,9 +732,30 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
                   <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && 'selected'}
+                    tabIndex={0}
+                    className="cursor-pointer focus-visible:bg-muted/50 focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--custom-outline)]"
+                    onClick={() => openDetails(row.original)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        openDetails(row.original)
+                      }
+                    }}
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell
+                        key={cell.id}
+                        onClick={
+                          cell.column.id === 'select'
+                            ? (e) => e.stopPropagation()
+                            : undefined
+                        }
+                        onKeyDown={
+                          cell.column.id === 'select'
+                            ? (e) => e.stopPropagation()
+                            : undefined
+                        }
+                      >
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext(),
@@ -768,6 +798,33 @@ export function ActionsDataTable({ data = ACTION_ROWS }: { data?: ActionRow[] })
         onUpdateStatus={bulkUpdateStatus}
         onAssignTo={bulkAssignTo}
         onDelete={bulkDelete}
+      />
+
+      <ActionDetailsSheet
+        action={activeAction}
+        open={detailsOpen && !!activeAction}
+        onOpenChange={(open) => {
+          setDetailsOpen(open)
+          if (!open) setActiveActionId(null)
+        }}
+        onChange={updateAction}
+      />
+
+      <ActionCreateSheet
+        open={createOpen}
+        onOpenChange={setCreateOpen}
+        nextId={nextActionId}
+        onCreate={(row) => {
+          setRows((prev) => [row, ...prev])
+          toast.success('Action has been created', {
+            action: {
+              label: 'Undo',
+              onClick: () => {
+                setRows((prev) => prev.filter((r) => r.id !== row.id))
+              },
+            },
+          })
+        }}
       />
     </div>
   )

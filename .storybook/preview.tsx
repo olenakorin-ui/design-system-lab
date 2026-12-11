@@ -1,6 +1,7 @@
 import type { Preview, Decorator } from '@storybook/react-vite'
 import React, { useEffect } from 'react'
 
+import { Toaster } from '../src/components/ui/sonner'
 import '../src/index.css'
 
 const withTheme: Decorator = (Story, context) => {
@@ -23,6 +24,7 @@ const withTheme: Decorator = (Story, context) => {
       }}
     >
       <Story />
+      <Toaster />
     </div>
   )
 }
