@@ -127,6 +127,9 @@ export const IconOnly: Story = {
       <Button size="icon" aria-label="Add item" variant="ghost">
         <Plus />
       </Button>
+      <Button size="icon-sm" aria-label="Add item" variant="ghost">
+        <Plus className="size-3" />
+      </Button>
     </div>
   ),
 }

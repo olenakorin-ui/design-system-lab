@@ -59,6 +59,7 @@ const buttonVariants = cva(
         sm: 'h-8 px-3',
         lg: 'h-10 px-8',
         icon: 'size-9',
+        'icon-sm': 'size-8',
       },
     },
     defaultVariants: {
@@ -110,7 +111,11 @@ function Button({
       {loading ? (
         <>
           <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
-          {size === 'icon' ? <span className="sr-only">Loading</span> : children}
+          {size === 'icon' || size === 'icon-sm' ? (
+            <span className="sr-only">Loading</span>
+          ) : (
+            children
+          )}
         </>
       ) : (
         children

@@ -150,6 +150,7 @@ export type ActionDetailsSheetProps = {
   onOpenChange: (open: boolean) => void
   onChange: (next: ActionRow) => void
   defaultTab?: 'details' | 'activity'
+  onAnalyzeWithAi?: () => void
 }
 
 export function ActionDetailsSheet({
@@ -158,6 +159,7 @@ export function ActionDetailsSheet({
   onOpenChange,
   onChange,
   defaultTab = 'details',
+  onAnalyzeWithAi,
 }: ActionDetailsSheetProps) {
   const [tab, setTab] = React.useState(defaultTab)
   const [activityFilter, setActivityFilter] =
@@ -267,7 +269,13 @@ export function ActionDetailsSheet({
                     )}
                   </DropdownMenuContent>
                 </DropdownMenu>
-                <Button type="button" variant="outline" size="sm" className="group">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="group"
+                  onClick={onAnalyzeWithAi}
+                >
                   <AiAssistantIcon />
                   Analyze with AI
                 </Button>

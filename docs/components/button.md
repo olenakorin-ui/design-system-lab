@@ -5,7 +5,7 @@ The primary interactive control for actions. Use for submitting forms, confirmin
 
 PROPS
 variant; "default" | "secondary" | "destructive" | "outline" | "ghost" | "link"; "default"; Visual weight and colour treatment
-size; "default" | "sm" | "lg" | "icon"; "default"; Height and padding. icon is square for icon-only buttons
+size; "default" | "sm" | "lg" | "icon" | "icon-sm"; "default"; Height and padding. icon is square for icon-only buttons (size-9); icon-sm is the smaller square (size-8)
 disabled; boolean; false; Prevents interaction and applies reduced opacity
 loading; boolean; false; Shows spinner, sets aria-busy, disables interaction. Unsupported with asChild
 asChild; boolean; false; Render as Radix Slot onto a single child. Ignored when loading is true

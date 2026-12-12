@@ -78,10 +78,12 @@ import {
   type ActionViewMode,
 } from '../data/actions'
 import { ActionCreateSheet } from './ActionCreateSheet'
+import { ActionDetailsFullscreen } from './ActionDetailsFullscreen'
 import { ActionDetailsSheet } from './ActionDetailsSheet'
 import { ActionsBulkFooter } from './ActionsBulkFooter'
 import { ActionPriorityCell } from './ActionPriorityCell'
 import { ActionStatusBadge } from './ActionStatusBadge'
+import { AiAnalyzePanel } from './AiAnalyzePanel'
 
 type AppliedFilter = {
   field: ActionFilterField
@@ -251,6 +253,7 @@ export function ActionsDataTable({
     [],
   )
   const [detailsOpen, setDetailsOpen] = React.useState(false)
+  const [aiAnalyzeOpen, setAiAnalyzeOpen] = React.useState(false)
   const [activeActionId, setActiveActionId] = React.useState<string | null>(
     null,
   )
@@ -276,7 +279,22 @@ export function ActionsDataTable({
 
   const openDetails = (row: ActionRow) => {
     setActiveActionId(row.id)
+    setAiAnalyzeOpen(false)
     setDetailsOpen(true)
+  }
+
+  const openAiAnalyze = () => {
+    setAiAnalyzeOpen(true)
+  }
+
+  const closeAiAnalyze = () => {
+    setAiAnalyzeOpen(false)
+  }
+
+  const closeDetailsFully = () => {
+    setAiAnalyzeOpen(false)
+    setDetailsOpen(false)
+    setActiveActionId(null)
   }
 
   const updateAction = (next: ActionRow) => {
@@ -802,13 +820,32 @@ export function ActionsDataTable({
 
       <ActionDetailsSheet
         action={activeAction}
-        open={detailsOpen && !!activeAction}
+        open={detailsOpen && !!activeAction && !aiAnalyzeOpen}
         onOpenChange={(open) => {
-          setDetailsOpen(open)
-          if (!open) setActiveActionId(null)
+          if (!open) closeDetailsFully()
+          else setDetailsOpen(true)
         }}
         onChange={updateAction}
+        onAnalyzeWithAi={openAiAnalyze}
       />
+
+      {detailsOpen && activeAction && aiAnalyzeOpen ? (
+        <>
+          <ActionDetailsFullscreen
+            action={activeAction}
+            onChange={updateAction}
+            onClose={closeDetailsFully}
+            onAnalyzeWithAi={openAiAnalyze}
+          />
+          <AiAnalyzePanel
+            key={activeAction.id}
+            open
+            action={activeAction}
+            onClose={closeAiAnalyze}
+            onChange={updateAction}
+          />
+        </>
+      ) : null}
 
       <ActionCreateSheet
         open={createOpen}
